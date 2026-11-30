@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student digital portfolio featuring web development activities, projects, skills, and learning goals.">
+  <meta name="theme-color" content="#071126">
+  <title>My Activities | Digital Portfolio</title>
+
+  <style>
+    /* 1. GLOBAL STYLES */
+    :root {
+      --bg: #071126;
+      --panel: #0d1d3d;
+      --text: #f4f7ff;
+      --muted: #a8b7d4;
+      --blue: #48b5ff;
+      --border: rgba(94, 165, 255, .23);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 78% 22%, rgba(0,132,255,.18), transparent 34%),
+        radial-gradient(ellipse at 10% 80%, rgba(34,74,180,.16), transparent 35%),
+        linear-gradient(135deg, #050b1b, #0a1735 55%, #101d43);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 88%);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background: rgba(3,10,27,.3);
+      border-block: 1px solid rgba(94,165,255,.1);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: bold;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+    }
+
+    .section-heading h2 span {
+      color: var(--blue);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .surface {
+      background: linear-gradient(145deg, #102348, #09152f);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0,0,0,.18);
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #188fff, #315cf4);
+      border: 1px solid rgba(104,194,255,.6);
+      color: white;
+      font-size: .8rem;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    /* 2. HEADER AND NAVIGATION */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5,12,30,.94);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    .nav-links a {
+      color: #c9d6ef;
+      font-size: .8rem;
+      font-weight: bold;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* 3. HOME / HERO SECTION */
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 40px;
+      padding-block: 65px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -.05em;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--blue);
+    }
+
+    .hero-copy {
+      max-width: 550px;
+      color: var(--muted);
+      margin-bottom: 25px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-note {
+      color: #7f96bd;
+      font-size: .8rem;
+      margin-top: 22px;
+    }
+
+    /* 4. DECORATIVE TECHNOLOGY DESIGN */
+    .visual {
+      min-height: 380px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      max-width: 85%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(73,174,255,.3);
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(0,123,255,.12);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 360px;
+      max-width: 85%;
+      aspect-ratio: 1;
+      border: 1px dashed rgba(91,179,255,.5);
+      border-radius: 50%;
+      animation: rotate 30s linear infinite;
+    }
+
+    .orbit::before {
+      content: "";
+      position: absolute;
+      top: 12%;
+      left: 15%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 20px var(--blue);
+    }
+
+    .core {
+      width: 180px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      clip-path: polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);
+      background: linear-gradient(145deg, #1c6bc0, #0b1b40);
+      border: 2px solid var(--blue);
+      filter: drop-shadow(0 0 24px rgba(32,153,255,.4));
+    }
+
+    .core span {
+      color: #74caff;
+      font-size: 4rem;
+      text-shadow: 0 0 25px rgba(33,140,255,.8);
+    }
+
+    .visual-label {
+      position: absolute;
+      bottom: 10px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: #b9d6ff;
+      background: #0a1935;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* 5. PORTFOLIO HIGHLIGHTS */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(8,22,49,.72);
+      overflow: hidden;
+    }
+
+    .highlight {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .highlight + .highlight {
+      border-left: 1px solid var(--border);
+    }
+
+    .highlight strong {
+      display: block;
+      color: var(--blue);
+    }
+
+    .highlight span {
+      display: block;
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 4px;
+    }
+
+    /* 6. ABOUT SECTION */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 22px;
+    }
+
+    .about-mark,
+    .about-copy {
+      padding: 30px;
+    }
+
+    .profile-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #0d1b39;
+    }
+
+    .profile-card-body {
+      padding: 22px 20px 18px;
+    }
+
+    .profile-card-body h3 {
+      font-size: 1.4rem;
+      line-height: 1.4;
+    }
+
+    .profile-card-body p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .about-copy h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: rgba(36,104,194,.12);
+      color: #c8e5ff;
+      font-size: .75rem;
+    }
+
+    /* 7. SKILLS AND TECHNOLOGIES */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 25px;
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .skill-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(39,139,255,.13);
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* 8. FEATURED PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .project-art {
+      min-height: 145px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle, rgba(33,140,255,.3), transparent 60%),
+        linear-gradient(135deg, #0d2450, #08132c);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-art span {
+      font-size: 2.8rem;
+      color: #74caff;
+      text-shadow: 0 0 24px rgba(33,140,255,.7);
+    }
+
+    .project-body {
+      padding: 23px;
+    }
+
+    .project-body h3 {
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 14px;
+    }
+
+    .project-meta {
+      color: #7ea5d7 !important;
+      font-size: .72rem !important;
+      text-transform: uppercase;
+    }
+
+    .card-link {
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: bold;
+    }
+
+    /* 9. LEARNING GOALS */
+    .goals {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .goal {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 20px;
+    }
+
+    .skill-card,
+    .project-card,
+    .goal {
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      animation: cardGlow 4s ease-in-out infinite;
+    }
+
+    .skill-card::before,
+    .project-card::before,
+    .goal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(64,167,255,.16), transparent 50%, rgba(100,107,255,.12));
+      opacity: 0;
+      transition: opacity .25s ease;
+      pointer-events: none;
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .goal:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(93,199,255,.75);
+      box-shadow: 0 0 30px rgba(0,147,255,.25), 0 18px 40px rgba(0,0,0,.25);
+    }
+
+    .skill-card:hover::before,
+    .project-card:hover::before,
+    .goal:hover::before {
+      opacity: 1;
+    }
+
+    .skill-card > *,
+    .project-card > *,
+    .goal > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .skills-grid > :nth-child(3n + 2),
+    .projects-grid > :nth-child(3n + 2),
+    .goals > :nth-child(4n + 2) {
+      animation-delay: 1.3s;
+    }
+
+    .skills-grid > :nth-child(3n + 3),
+    .projects-grid > :nth-child(3n + 3),
+    .goals > :nth-child(4n + 3) {
+      animation-delay: 2.6s;
+    }
+
+    .goals > :nth-child(4n + 4) {
+      animation-delay: 3.2s;
+    }
+
+    @keyframes cardGlow {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(0,119,255,.14);
+      }
+      50% {
+        box-shadow: 0 0 35px rgba(0,119,255,.2), 0 0 45px rgba(84,191,255,.12);
+      }
+    }
+
+    .check {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--blue);
+      background: rgba(39,139,255,.14);
+      border: 1px solid var(--border);
+    }
+
+    .goal h3 {
+      font-size: .98rem;
+      margin-bottom: 4px;
+    }
+
+    .goal p {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    /* 10. CONTACT AND CLOSING MESSAGE */
+    .contact-panel {
+      padding: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 650px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* 11. FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(3,9,24,.75);
+      padding: 28px 6%;
+      text-align: center;
+      color: #91a4c7;
+      font-size: .82rem;
+    }
+
+    footer strong {
+      color: #dce8ff;
+    }
+
+    footer .tagline {
+      margin-top: 4px;
+      color: #6882ac;
+      font-size: .75rem;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #102750;
+      color: white;
+      z-index: 30;
+    }
+
+    /* 12. RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-copy {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .visual {
+        min-height: 340px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-panel {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: 90%;
+      }
+
+      nav {
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-bottom: 10px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 2px;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 13vw, 4rem);
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .highlights,
+      .skills-grid,
+      .projects-grid,
+      .goals {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight + .highlight {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .about-mark,
+      .about-copy,
+      .contact-panel {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./portfolio-theme.css">
+  <script src="./site-animations.js" defer></script>
+</head>
+
+<body id="top">
+
+  <!-- 13. HEADER AND NAVIGATION -->
+  <header class="site-header">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#top">MY <span>ACTIVITIES</span></a>
+
+      <button class="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-links">
+        ☰ Menu
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#activities">Activities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 14. HOME / WELCOME -->
+    <section class="hero container">
+      <div>
+
+        <h1>
+          DIGITAL
+          <span>ACTIVITIES</span>
+        </h1>
+
+        <p class="hero-copy">
+          Welcome to my digital portfolio! This website presents
+          my learning journey, school activities, and web development
+          projects. Explore what I have been learning and creating
+          with HTML, CSS, and JavaScript.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#projects">EXPLORE MY WORK ↗</a>
+          <a class="button secondary" href="#about">GET TO KNOW ME</a>
+        </div>
+
+        <p class="hero-note">
+          Learn something new. Create with purpose. Improve every day.
+        </p>
+      </div>
+
+      <div class="visual" role="img"
+           aria-label="Decorative technology illustration">
+        <div class="orbit"></div>
+        <div class="core"><span>⚙</span></div>
+        <div class="visual-label">Design · Code · Create</div>
+      </div>
+    </section>
+
+    <!-- 15. PORTFOLIO HIGHLIGHTS -->
+    <section class="container">
+      <div class="highlights">
+        <div class="highlight">
+          <strong>Creative Learning</strong>
+          <span>Turning ideas into projects</span>
+        </div>
+
+        <div class="highlight">
+          <strong>Web Development</strong>
+          <span>Practicing front-end fundamentals</span>
+        </div>
+
+        <div class="highlight">
+          <strong>Continuous Growth</strong>
+          <span>Learning one step at a time</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. ABOUT ME -->
+    <section class="section container" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">A little introduction</p>
+        <h2>ABOUT <span>ME</span></h2>
+        <p>A space to present my school work, practice, and progress in technology.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="surface about-mark profile-card">
+          <img src="./profile.jpg.png" alt="Khristhela Mharie D. Orit">
+          <div class="profile-card-body">
+            <p class="eyebrow">The creator</p>
+            <h3>Khristhela Mharie D. Orit</h3>
+            <p>BSCpE-2A · Student</p>
+          </div>
+        </article>
+
+        <article class="surface about-copy">
+          <h3>Learning Through Creativity and Technology</h3>
+
+          <p>
+            This website is designed to organize and showcase my
+            activities in one place. It reflects my effort to develop
+            technical skills, explore creative ideas, and apply what
+            I learn in class.
+          </p>
+
+          <p>
+            As I continue learning, I hope to improve my problem-solving,
+            design, and coding skills by building useful and engaging
+            digital experiences.
+          </p>
+
+          <div class="tag-list">
+            <span class="tag">Student Work</span>
+            <span class="tag">Creative Design</span>
+            <span class="tag">Coding Practice</span>
+            <span class="tag">Continuous Learning</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 17. SKILLS AND TECHNOLOGIES -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What I am practicing</p>
+          <h2>SKILLS & <span>TECHNOLOGIES</span></h2>
+          <p>Core web technologies used to build and style interactive websites.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="surface skill-card">
+            <div class="skill-top">
+              <div class="skill-icon">HTML</div>
+              <h3>HTML5</h3>
+            </div>
+            <p>
+              Structuring pages with semantic elements, headings,
+              links, sections, and accessible content.
+            </p>
+          </article>
+
+          <article class="surface skill-card">
+            <div class="skill-top">
+              <div class="skill-icon">CSS</div>
+              <h3>CSS3</h3>
+            </div>
+            <p>
+              Styling layouts with colors, typography, spacing,
+              responsive grids, and visual effects.
+            </p>
+          </article>
+
+          <article class="surface skill-card">
+            <div class="skill-top">
+              <div class="skill-icon">JS</div>
+              <h3>JavaScript</h3>
+            </div>
+            <p>
+              Learning how scripts add behavior, respond to user
+              actions, and make pages interactive.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. FEATURED PROJECTS -->
+    <section class="section container" id="projects">
+      <div class="section-heading">
+        <p class="eyebrow">Work in progress</p>
+        <h2>FEATURED <span>PROJECTS</span></h2>
+        <p>Examples of project categories for showcasing school outputs.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="surface project-card">
+          <div class="project-art"><span>⌘</span></div>
+          <div class="project-body">
+            <p class="project-meta">Web design</p>
+            <h3>Personal Website</h3>
+            <p>
+              A responsive website layout focused on clean navigation,
+              consistent colors, and organized content.
+            </p>
+            <span class="tag">HTML · CSS</span>
+          </div>
+        </article>
+
+        <article class="surface project-card">
+          <div class="project-art"><span>⚙</span></div>
+          <div class="project-body">
+            <p class="project-meta">Interactive learning</p>
+            <h3>Digital Activities</h3>
+            <p>
+              A collection of class exercises and experiments for
+              practicing web design and programming concepts.
+            </p>
+            <span class="tag">Practice · Projects</span>
+          </div>
+        </article>
+
+        <article class="surface project-card">
+          <div class="project-art"><span>✦</span></div>
+          <div class="project-body">
+            <p class="project-meta">Creative exploration</p>
+            <h3>Design Experiments</h3>
+            <p>
+              Small visual experiments exploring colors, layout,
+              interface elements, and user-friendly design.
+            </p>
+            <span class="tag">UI · Creativity</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 19. MY ACTIVITIES -->
+    <section class="section section-alt" id="activities">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Explore the website</p>
+          <h2>MY <span>ACTIVITIES</span></h2>
+          <p>Explore the different sections of this portfolio.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="surface project-card">
+            <div class="project-art"><span>⌂</span></div>
+            <div class="project-body">
+              <h3>Home</h3>
+              <p>Return to the main introduction and portfolio overview.</p>
+              <a class="card-link" href="#top">GO TO HOME →</a>
+            </div>
+          </article>
+
+          <article class="surface project-card">
+            <div class="project-art"><span>✎</span></div>
+            <div class="project-body">
+              <h3>About</h3>
+              <p>Read the introduction and learn about this portfolio.</p>
+              <a class="card-link" href="#about">READ ABOUT →</a>
+            </div>
+          </article>
+
+          <article class="surface project-card">
+            <div class="project-art"><span>▦</span></div>
+            <div class="project-body">
+              <h3>Skills & Projects</h3>
+              <p>Review the technologies and project categories on this page.</p>
+              <a class="card-link" href="#skills">VIEW SKILLS →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20. CONTACT / CLOSING MESSAGE -->
+    <section class="section container" id="contact">
+      <div class="surface contact-panel">
+        <div>
+          <p class="eyebrow">Thanks for visiting</p>
+          <h2>Every Project Is a Chance to Learn.</h2>
+          <p>
+            This portfolio represents my ongoing learning journey.
+            Thank you for taking the time to explore my activities
+            and projects.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="button" href="#projects">VIEW PROJECTS ↗</a>
+          <a class="button secondary" href="#top">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 21. LEARNING GOALS -->
+    <section class="section container" id="goals">
+      <div class="section-heading">
+        <p class="eyebrow">My direction</p>
+        <h2>LEARNING <span>GOALS</span></h2>
+        <p>Skills I aim to strengthen through practice and future activities.</p>
+      </div>
+
+      <div class="goals">
+        <article class="surface goal">
+          <span class="check">✓</span>
+          <div>
+            <h3>Build Responsive Websites</h3>
+            <p>Make pages usable on phones, tablets, and desktop computers.</p>
+          </div>
+        </article>
+
+        <article class="surface goal">
+          <span class="check">✓</span>
+          <div>
+            <h3>Improve Visual Design</h3>
+            <p>Use consistent typography, spacing, colors, and layouts.</p>
+          </div>
+        </article>
+
+        <article class="surface goal">
+          <span class="check">✓</span>
+          <div>
+            <h3>Practice Coding Fundamentals</h3>
+            <p>Write organized code and troubleshoot issues step by step.</p>
+          </div>
+        </article>
+
+        <article class="surface goal">
+          <span class="check">✓</span>
+          <div>
+            <h3>Keep Learning and Improving</h3>
+            <p>Use feedback and new challenges to improve future projects.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 22. FOOTER -->
+  <footer>
+    <p>
+      © 2026 <strong>Khristhela Mharie D. Orit</strong> · BSCpE-2A
+    </p>
+    <p class="tagline">Explore · Learn · Create · Improve</p>
+  </footer>
+
+  <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+
+  <!-- 23. JAVASCRIPT: MOBILE NAVIGATION -->
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+
+</body>
+</html>

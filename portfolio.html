@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- =========================================
+         1. WEBSITE INFORMATION
+    ========================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="A futuristic student and aspiring web developer portfolio.">
+
+    <meta name="theme-color" content="#07111f">
+
+    <title>Khristhela Mharie D. Orit | Digital Portfolio</title>
+    <script>
+        const savedTheme = localStorage.getItem("site-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+            document.documentElement.dataset.theme = savedTheme;
+        }
+    </script>
+
+    <!-- =========================================
+         2. CSS: WEBSITE DESIGN AND STYLING
+    ========================================== -->
+    <style>
+        /* -----------------------------------------
+           2.1 COLOR VARIABLES
+        ----------------------------------------- */
+        :root {
+            --bg: #07111f;
+            --bg2: #0a1728;
+            --panel: rgba(13, 31, 49, 0.76);
+            --panel-solid: #0d1f31;
+
+            --text: #eefaff;
+            --muted: #9db5c6;
+
+            --teal: #56f2d6;
+            --blue: #69a9ff;
+
+            --line: rgba(116, 220, 228, 0.17);
+            --glow: 0 0 32px rgba(86, 242, 214, 0.13);
+
+            --radius: 22px;
+        }
+
+        /* -----------------------------------------
+           2.2 RESET AND GENERAL STYLES
+        ----------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px;
+        }
+
+        body {
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    ellipse at 75% 8%,
+                    rgba(33, 113, 164, 0.2),
+                    transparent 33%
+                ),
+                radial-gradient(
+                    ellipse at 8% 42%,
+                    rgba(28, 176, 159, 0.08),
+                    transparent 35%
+                ),
+                var(--bg);
+
+            font-family: Inter, ui-sans-serif, system-ui,
+                -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Background grid */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.16;
+
+            background-image:
+                linear-gradient(
+                    rgba(113, 204, 222, 0.12) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(113, 204, 222, 0.12) 1px,
+                    transparent 1px
+                );
+
+            background-size: 48px 48px;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent 85%
+            );
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* -----------------------------------------
+           2.3 HEADER AND NAVIGATION
+        ----------------------------------------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            backdrop-filter: blur(18px);
+            background: rgba(7, 17, 31, 0.8);
+
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            min-height: 76px;
+            gap: 22px;
+        }
+
+        .brand {
+            font-weight: 850;
+            letter-spacing: 0.09em;
+            font-size: 1rem;
+        }
+
+        .brand-mark {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+
+            list-style: none;
+            color: var(--muted);
+            font-size: 0.83rem;
+        }
+
+        .nav-links a {
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            border: 1px solid rgba(86, 242, 214, 0.4);
+            border-radius: 999px;
+            padding: 9px 15px;
+
+            color: var(--teal) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 12px;
+
+            color: var(--text);
+            background: var(--panel-solid);
+        }
+
+        /* -----------------------------------------
+           2.4 HERO / INTRODUCTION SECTION
+        ----------------------------------------- */
+        .hero {
+            min-height: 680px;
+
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+
+            gap: 58px;
+            padding-top: 70px;
+            padding-bottom: 80px;
+        }
+
+        .terminal-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--teal);
+
+            border: 1px solid rgba(86, 242, 214, 0.25);
+            background: rgba(86, 242, 214, 0.055);
+            border-radius: 999px;
+
+            padding: 7px 13px;
+
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .pulse {
+            width: 7px;
+            height: 7px;
+
+            background: var(--teal);
+            border-radius: 50%;
+
+            box-shadow: 0 0 13px var(--teal);
+            animation: pulse 1.7s infinite;
+        }
+
+        h1 {
+            font-size: clamp(3.1rem, 7vw, 5.8rem);
+            letter-spacing: -0.065em;
+            line-height: 0.99;
+
+            margin: 24px 0;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                100deg,
+                var(--teal),
+                var(--blue)
+            );
+
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .hero-copy {
+            max-width: 580px;
+            color: var(--muted);
+            font-size: 1.06rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+
+            margin-top: 30px;
+        }
+
+        /* General buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            border: 1px solid transparent;
+            border-radius: 12px;
+
+            padding: 12px 18px;
+
+            font-size: 0.84rem;
+            font-weight: 800;
+
+            transition:
+                transform 0.22s,
+                box-shadow 0.22s,
+                border-color 0.22s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                105deg,
+                var(--teal),
+                #9cf8ec
+            );
+
+            color: #061923;
+
+            box-shadow: 0 8px 28px rgba(86, 242, 214, 0.14);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 35px rgba(86, 242, 214, 0.28);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.025);
+            border-color: var(--line);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(86, 242, 214, 0.5);
+        }
+
+        .hero-note {
+            color: #7593a8;
+            font-size: 0.82rem;
+            margin-top: 20px;
+        }
+
+        /* -----------------------------------------
+           2.5 HERO PROFILE CARD AND ANIMATIONS
+        ----------------------------------------- */
+        .visual-wrap {
+            min-height: 430px;
+
+            display: grid;
+            place-items: center;
+
+            position: relative;
+        }
+
+        .orbit {
+            position: absolute;
+            width: min(390px, 100%);
+            aspect-ratio: 1;
+
+            border: 1px solid rgba(86, 242, 214, 0.18);
+            border-radius: 50%;
+
+            animation: rotate 28s linear infinite;
+        }
+
+        .orbit::before,
+        .orbit::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .orbit::before {
+            inset: 27px;
+            border: 1px dashed rgba(105, 169, 255, 0.27);
+        }
+
+        .orbit::after {
+            width: 10px;
+            height: 10px;
+
+            top: 14%;
+            right: 12%;
+
+            background: var(--teal);
+            box-shadow: 0 0 22px var(--teal);
+        }
+
+        .core-card {
+            z-index: 1;
+            width: min(320px, 86%);
+
+            padding: 28px;
+            border-radius: 25px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(15, 40, 59, 0.92),
+                rgba(8, 23, 39, 0.92)
+            );
+
+            border: 1px solid rgba(86, 242, 214, 0.25);
+
+            box-shadow:
+                0 25px 90px rgba(0, 0, 0, 0.28),
+                var(--glow);
+
+            transform: rotate(-2deg);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .core-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            color: var(--muted);
+            font-size: 0.75rem;
+
+            margin-bottom: 26px;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .window-dots i {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+            background: var(--teal);
+            opacity: 0.8;
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+
+            width: 86px;
+            height: 86px;
+
+            border-radius: 24px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(86, 242, 214, 0.95),
+                rgba(105, 169, 255, 0.95)
+            );
+
+            color: #061923;
+            font-size: 1.8rem;
+            font-weight: 950;
+
+            box-shadow: 0 0 36px rgba(86, 242, 214, 0.17);
+        }
+
+        .avatar-photo {
+            position: relative;
+            overflow: hidden;
+
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1.25;
+
+            border-radius: 18px;
+            padding: 0;
+        }
+
+        .avatar-photo img {
+            width: 100%;
+            height: 100%;
+
+            border-radius: inherit;
+            object-fit: cover;
+        }
+
+        .avatar-initials {
+            display: none;
+
+            position: absolute;
+            inset: 0;
+
+            place-items: center;
+        }
+
+        .core-card h2 {
+            font-size: 1.35rem;
+            margin-top: 19px;
+        }
+
+        .core-card p {
+            color: var(--muted);
+            font-size: 0.91rem;
+        }
+
+        .code-line {
+            font: 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace;
+
+            color: var(--teal);
+            background: rgba(0, 0, 0, 0.2);
+
+            border-radius: 9px;
+            padding: 11px;
+            margin-top: 22px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .float-tag {
+            position: absolute;
+            z-index: 2;
+
+            padding: 10px 13px;
+
+            background: rgba(9, 26, 42, 0.9);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+
+            box-shadow: var(--glow);
+
+            font-size: 0.8rem;
+            color: #d6f9ff;
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .float-tag.one {
+            top: 12%;
+            right: 0;
+        }
+
+        .float-tag.two {
+            left: 0;
+            bottom: 13%;
+
+            animation-delay: -1.7s;
+        }
+
+        /* -----------------------------------------
+           2.6 GENERAL SECTION STYLES
+        ----------------------------------------- */
+        section {
+            padding: 82px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            color: var(--teal);
+            font-weight: 850;
+
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.78rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+
+            margin-top: 10px;
+        }
+
+        .section-intro {
+            max-width: 500px;
+            color: var(--muted);
+        }
+
+        .glass {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+
+            backdrop-filter: blur(12px);
+        }
+
+        /* -----------------------------------------
+           2.7 ABOUT ME SECTION
+        ----------------------------------------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 20px;
+        }
+
+        .panel {
+            padding: 27px;
+        }
+
+        .panel h3 {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .panel p {
+            color: var(--muted);
+        }
+
+        .profile-layout {
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: stretch;
+        }
+
+        .profile-panel {
+            padding: 0;
+
+            display: grid;
+            grid-template-columns: minmax(190px, 0.85fr) 1.15fr;
+
+            overflow: hidden;
+        }
+
+        .profile-photo-wrap {
+            min-height: 340px;
+            position: relative;
+
+            background: linear-gradient(
+                145deg,
+                rgba(86, 242, 214, 0.12),
+                rgba(105, 169, 255, 0.13)
+            );
+
+            display: grid;
+            place-items: center;
+
+            overflow: hidden;
+        }
+
+        .profile-photo-wrap::after {
+            content: "";
+
+            position: absolute;
+            inset: 12px;
+
+            border: 1px solid rgba(86, 242, 214, 0.25);
+            border-radius: 15px;
+
+            pointer-events: none;
+        }
+
+        .profile-photo {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+
+            object-fit: cover;
+        }
+
+        .profile-fallback {
+            display: none;
+
+            width: 100%;
+            min-height: 340px;
+
+            place-items: center;
+
+            font-size: 3rem;
+            font-weight: 950;
+            letter-spacing: -0.08em;
+
+            color: var(--teal);
+
+            background: radial-gradient(
+                circle,
+                rgba(86, 242, 214, 0.16),
+                transparent 60%
+            );
+        }
+
+        .profile-details {
+            padding: 27px;
+            align-self: center;
+        }
+
+        .profile-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .profile-details p,
+        .website-panel p {
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .profile-course {
+            color: var(--teal) !important;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.035em;
+        }
+
+        .profile-course span {
+            padding: 0 5px;
+            color: var(--blue);
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            margin-top: 18px;
+
+            padding: 8px 12px;
+
+            border: 1px solid rgba(86, 242, 214, 0.28);
+            border-radius: 9px;
+
+            background: rgba(86, 242, 214, 0.07);
+            color: var(--teal);
+
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .website-panel {
+            padding: 27px;
+        }
+
+        .website-panel h3 {
+            font-size: 1.2rem;
+            margin-top: 8px;
+        }
+
+        /* -----------------------------------------
+           2.8 PROJECTS SECTION
+        ----------------------------------------- */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .project {
+            overflow: hidden;
+
+            transition:
+                transform 0.25s,
+                border-color 0.25s,
+                box-shadow 0.25s;
+        }
+
+        .project:hover {
+            transform: translateY(-7px);
+
+            border-color: rgba(86, 242, 214, 0.4);
+            box-shadow: var(--glow);
+        }
+
+        .project-art {
+            min-height: 210px;
+
+            display: grid;
+            place-items: center;
+
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(
+                135deg,
+                rgba(24, 84, 112, 0.8),
+                rgba(9, 27, 45, 0.8)
+            );
+        }
+
+        .project-image {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 148px;
+            height: 148px;
+            object-fit: cover;
+            object-position: center;
+            border: 3px solid rgba(86, 242, 214, 0.55);
+            border-radius: 50%;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .3), 0 0 24px rgba(86, 242, 214, .2);
+        }
+
+        .project-art::before {
+            content: "";
+
+            position: absolute;
+            width: 170px;
+            height: 170px;
+
+            border: 1px solid rgba(86, 242, 214, 0.4);
+            border-radius: 50%;
+
+            transform: rotate(35deg);
+            animation: rotate 18s linear infinite;
+        }
+
+        .project-art::after {
+            content: "";
+
+            position: absolute;
+            width: 115px;
+            height: 115px;
+
+            border: 1px dashed rgba(105, 169, 255, 0.6);
+            border-radius: 50%;
+        }
+
+        .project-symbol {
+            z-index: 1;
+
+            font-size: 2.5rem;
+            color: var(--teal);
+
+            text-shadow: 0 0 25px rgba(86, 242, 214, 0.35);
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin-top: 16px;
+        }
+
+        .tags span {
+            color: var(--teal);
+            font-size: 0.74rem;
+
+            padding: 4px 8px;
+            border-radius: 7px;
+
+            background: rgba(86, 242, 214, 0.07);
+        }
+
+        /* Skills chips and project links */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .skill-chip {
+            padding: 17px 18px;
+            color: var(--text);
+            font-size: 0.92rem;
+            font-weight: 750;
+            text-align: center;
+            transition: transform 0.22s, border-color 0.22s, color 0.22s;
+        }
+
+        /* Icons for AI tools and spoken languages */
+        .icon-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            min-height: 66px;
+        }
+
+        .chip-symbol {
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            padding: 5px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+
+        /* Offline brand marks: these are built into the HTML, so they never depend on image links. */
+        .chip-symbol.brand-logo {
+            width: 38px;
+            height: 38px;
+            flex-basis: 38px;
+            padding: 0;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 9px;
+            font-weight: 900;
+            line-height: 1;
+            font-size: 17px;
+            letter-spacing: -0.7px;
+            border: 1px solid rgba(255,255,255,.13);
+            box-shadow: inset 0 0 12px rgba(255,255,255,.04);
+        }
+        .brand-html { color: #fff; background: #e44d26; clip-path: polygon(10% 0,90% 0,82% 86%,50% 100%,18% 86%); border: 0 !important; border-radius: 0 !important; }
+        .brand-css { color: #fff; background: #1572b6; clip-path: polygon(10% 0,90% 0,82% 86%,50% 100%,18% 86%); border: 0 !important; border-radius: 0 !important; }
+        .brand-js { color: #171717; background: #f7df1e; border-radius: 3px !important; align-items: end !important; justify-items: end !important; padding: 0 4px 3px !important; font-size: 16px !important; }
+        .brand-cpp { color: #fff; background: #00599c; font-size: 13px !important; letter-spacing: -1px !important; }
+        .brand-mysql { color: #fff; background: #176b91; font-size: 11px !important; letter-spacing: -.4px !important; }
+        .brand-github { color: #fff; background: #24292f; font-size: 13px !important; letter-spacing: -.5px !important; }
+        .brand-openai { color: #74e6bd; background: rgba(116,230,189,.12); font-size: 12px !important; letter-spacing: -.5px !important; }
+        .brand-gemini { color: #9ebcff; background: rgba(158,188,255,.12); font-size: 25px !important; }
+        .brand-claude { color: #f5a878; background: rgba(245,168,120,.12); font-size: 25px !important; }
+        .brand-ph { overflow: hidden; padding: 0 !important; background: linear-gradient(to bottom, #0038a8 0 50%, #ce1126 50% 100%) !important; position: relative; }
+        .brand-ph::before { content: ''; position: absolute; left: 0; top: 0; width: 43%; height: 100%; background: #fff; clip-path: polygon(0 0,100% 50%,0 100%); }
+        .brand-ph span { position: absolute; z-index: 1; left: 4px; top: 15px; width: 5px; height: 5px; border-radius: 50%; background: #fcd116; }
+
+        .chip-symbol img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .chip-symbol svg { width: 100%; height: 100%; display: block; }
+        .symbol-chatgpt { color: #74e6bd; }
+        .symbol-gemini { color: #9ebcff; }
+        .symbol-claude { color: #f5a878; }
+        .symbol-language { color: var(--teal); }
+
+        .chip-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .chip-copy strong { font-size: 0.9rem; }
+        .chip-copy small {
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .skill-chip:hover {
+            transform: translateY(-4px);
+            color: var(--teal);
+            border-color: rgba(86, 242, 214, 0.4);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            color: var(--teal);
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .project-link:hover {
+            color: var(--blue);
+        }
+
+        /* -----------------------------------------
+           2.9 MY JOURNEY SECTION
+        ----------------------------------------- */
+        .timeline {
+            display: grid;
+            gap: 14px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 24px;
+
+            padding: 23px 25px;
+        }
+
+        .timeline-date {
+            color: var(--teal);
+            font-weight: 750;
+            font-size: 0.88rem;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        /* -----------------------------------------
+           2.10 CONTACT SECTION
+        ----------------------------------------- */
+        .contact-card {
+            padding: clamp(26px, 5vw, 50px);
+
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+
+            gap: 30px;
+
+            background:
+                radial-gradient(
+                    ellipse at 100% 0%,
+                    rgba(86, 242, 214, 0.11),
+                    transparent 45%
+                ),
+                var(--panel);
+
+            border: 1px solid rgba(86, 242, 214, 0.25);
+            border-radius: 27px;
+        }
+
+        .contact-card p {
+            max-width: 610px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            margin-top: 24px;
+        }
+
+        .contact-orb {
+            width: 115px;
+            height: 115px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid rgba(86, 242, 214, 0.4);
+            border-radius: 50%;
+
+            color: var(--teal);
+            font-size: 2.4rem;
+
+            box-shadow:
+                0 0 55px rgba(86, 242, 214, 0.11),
+                inset 0 0 35px rgba(86, 242, 214, 0.06);
+
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .contact-orb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            object-fit: cover;
+        }
+
+        /* -----------------------------------------
+           2.11 FOOTER
+        ----------------------------------------- */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 25px 0 35px;
+
+            color: #7f9aab;
+            font-size: 0.82rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* -----------------------------------------
+           2.12 SCROLL REVEAL EFFECT
+        ----------------------------------------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyboard accessibility */
+        :focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 4px;
+        }
+
+        /* -----------------------------------------
+           2.13 ANIMATIONS
+        ----------------------------------------- */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.58;
+            }
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -10px;
+            }
+        }
+
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* -----------------------------------------
+           2.14 TABLET RESPONSIVE DESIGN
+        ----------------------------------------- */
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+
+                min-height: auto;
+            }
+
+            .visual-wrap {
+                min-height: 420px;
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .projects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .contact-card {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-orb {
+                display: none;
+            }
+        }
+
+        /* -----------------------------------------
+           2.15 MOBILE RESPONSIVE DESIGN
+        ----------------------------------------- */
+        @media (max-width: 620px) {
+            .container {
+                width: min(100% - 28px, 1120px);
+            }
+
+            nav {
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+                top: 67px;
+                left: 0;
+                right: 0;
+
+                padding: 18px 24px 22px;
+
+                background: rgba(7, 17, 31, 0.98);
+                border-bottom: 1px solid var(--line);
+
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-cta {
+                text-align: center;
+            }
+
+            .hero {
+                padding-top: 57px;
+                padding-bottom: 50px;
+            }
+
+            h1 {
+                font-size: clamp(3rem, 15vw, 4.7rem);
+            }
+
+            .visual-wrap {
+                min-height: 360px;
+            }
+
+            .orbit {
+                width: 310px;
+                max-width: 90%;
+            }
+
+            .float-tag.one {
+                right: -2px;
+                top: 7%;
+            }
+
+            .float-tag.two {
+                left: -2px;
+                bottom: 6%;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .about-grid,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .profile-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo-wrap {
+                min-height: 260px;
+            }
+
+            .profile-photo {
+                height: 260px;
+                min-height: 260px;
+            }
+
+            .profile-fallback {
+                min-height: 260px;
+            }
+
+            .profile-details {
+                padding: 24px;
+                text-align: center;
+            }
+
+            .project-art {
+                height: 160px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 6px;
+
+                padding: 21px;
+            }
+
+            .hero-actions .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="./floating-particles.css">
+    <link rel="stylesheet" href="./animation-system.css">
+    <style>
+        .site-header {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 250px;
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            border-right: 1px solid var(--line);
+            border-bottom: 0;
+            background: rgba(7, 17, 31, .96);
+            display: flex;
+            flex-direction: column;
+        }
+        .site-header nav {
+            width: 100%;
+            min-height: 0;
+            padding: 28px 18px 18px;
+            flex: 1;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 24px;
+        }
+        .site-header .brand { padding: 0 8px; }
+        .site-header .menu-toggle { display: none !important; }
+        .site-header .nav-links {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+        }
+        .site-header .nav-links a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+        .site-header .nav-links a:hover { background: rgba(86, 242, 214, .08); }
+        .site-header .nav-cta { text-align: left; }
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: calc(100% - 36px);
+            min-height: 46px;
+            margin: 0 18px 18px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .035);
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+        }
+        #themeToggle:hover { border-color: var(--teal); }
+        #themeToggle:focus-visible, #menuToggle:focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 3px;
+        }
+        main, footer { margin-left: 250px; }
+        .mobile-menu-trigger, .sidebar-backdrop { display: none; }
+        html[data-theme="light"] {
+            --bg: #f3f7fb;
+            --bg2: #eaf1f7;
+            --panel: rgba(255, 255, 255, .94);
+            --panel-solid: #fff;
+            --text: #172a3d;
+            --muted: #52677a;
+            --teal: #087e73;
+            --blue: #2563eb;
+            --line: rgba(33, 70, 101, .2);
+            --glow: 0 8px 28px rgba(24, 67, 102, .1);
+            color-scheme: light;
+        }
+        html[data-theme="light"] body {
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 75% 8%, rgba(37, 99, 235, .09), transparent 33%),
+                radial-gradient(ellipse at 8% 42%, rgba(8, 126, 115, .07), transparent 35%),
+                var(--bg);
+        }
+        html[data-theme="light"] body::before {
+            opacity: .4;
+            background-image:
+                linear-gradient(rgba(38, 78, 112, .07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(38, 78, 112, .07) 1px, transparent 1px);
+        }
+        html[data-theme="light"] .site-header { background: rgba(248, 251, 255, .97); }
+        html[data-theme="light"] .glass,
+        html[data-theme="light"] .skill-card,
+        html[data-theme="light"] .project-card,
+        html[data-theme="light"] .timeline-item,
+        html[data-theme="light"] .contact-card,
+        html[data-theme="light"] .tool-card,
+        html[data-theme="light"] .language-card {
+            color: var(--text);
+            background: linear-gradient(145deg, #fff, #edf4fa);
+            border-color: var(--line);
+        }
+        html[data-theme="light"] .code-window,
+        html[data-theme="light"] .terminal-window {
+            background: #e7eff6;
+            color: #263d51;
+        }
+        html[data-theme="light"] .theme-toggle { color: var(--text); background: rgba(33, 70, 101, .04); }
+        .site-header {
+            position: sticky;
+            inset: auto;
+            width: auto;
+            height: auto;
+            overflow: visible;
+            border-right: 0;
+            border-bottom: 1px solid var(--line);
+            background: rgba(7, 17, 31, .8);
+            display: block;
+        }
+        .site-header nav {
+            width: min(1120px, calc(100% - 40px));
+            min-height: 76px;
+            padding: 0;
+            flex: none;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .site-header .brand { padding: 0; }
+        .site-header .menu-toggle { display: none !important; }
+        .site-header .nav-links {
+            width: auto;
+            display: flex;
+            position: static;
+            padding: 0;
+            flex-direction: row;
+            align-items: center;
+            gap: 16px;
+            border: 0;
+            background: transparent;
+        }
+        .site-header .nav-links a { display: inline; padding: 0; border: 0; }
+        .site-header .nav-links .nav-cta { text-align: center; }
+        .site-header .theme-toggle {
+            width: auto;
+            min-height: 38px;
+            margin: 0;
+            padding: 7px 10px;
+            border-radius: 10px;
+            font-size: .76rem;
+            white-space: nowrap;
+        }
+        main, footer { margin-left: 0; }
+        @media (max-width: 1000px) and (min-width: 621px) {
+            .site-header nav { gap: 12px; }
+            .site-header .nav-links { gap: 10px; font-size: .76rem; }
+        }
+        @media (max-width: 1000px) {
+            .site-header {
+                width: auto;
+                transform: none;
+                box-shadow: none;
+            }
+            .site-header nav {
+                width: min(100% - 28px, 1120px);
+                min-height: 68px;
+                padding: 0;
+                flex-direction: row;
+                align-items: center;
+            }
+            .site-header .menu-toggle {
+                display: block !important;
+                flex: 0 0 auto;
+            }
+            .site-header .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                padding: 18px 24px 22px;
+                background: rgba(7, 17, 31, .98);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+            .site-header .nav-links.open { display: flex; }
+            .site-header .nav-links a { display: block; padding: 0; }
+            .site-header .theme-toggle { width: 100%; justify-content: flex-start; }
+            main, footer { margin-left: 0; }
+            .hero { padding-top: 57px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .site-header { transition: none; }
+        }
+    </style>
+    <script src="./site-animations.js" defer></script>
+</head>
+
+<body>
+    <!-- =========================================
+         3. HEADER AND NAVIGATION
+    ========================================== -->
+    <header class="site-header">
+        <nav class="container" aria-label="Main navigation">
+
+            <!-- Website logo -->
+            <a class="brand" href="#home" aria-label="Home">
+                KMO<span class="brand-mark">/&gt;_</span>
+            </a>
+
+            <!-- Mobile menu button -->
+            <button
+                class="menu-toggle"
+                type="button"
+                id="menuToggle"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                ☰ Menu
+            </button>
+
+            <!-- Navigation links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">My Journey</a></li>
+                <li><a class="nav-cta" href="#contact">Contact ↗</a></li>
+                <li><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span aria-hidden="true">☀</span><span id="themeLabel">Light mode</span></button></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- =========================================
+         4. MAIN WEBSITE CONTENT
+    ========================================== -->
+    <main>
+
+        <!-- -----------------------------------------
+             4.1 HERO / HOME SECTION
+        ------------------------------------------ -->
+        <section class="container hero" id="home">
+
+            <!-- Introduction text -->
+            <div class="hero-copy-block">
+
+                <div class="terminal-label">
+                    <span class="pulse"></span>
+                    Student / Aspiring Web Developer
+                </div>
+
+                <h1>
+                    Building the<br>
+                    next <span class="gradient-text">digital idea.</span>
+                </h1>
+
+                <p class="hero-copy">
+                    Hi, I'm <strong>Khristhela Mharie D. Orit</strong> —
+                    a 2nd year student learning to turn ideas into
+                    interactive, useful, and visually engaging websites.
+                    I'm curious about technology and excited to keep building.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#projects">
+                        Explore projects <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a class="btn btn-ghost" href="#about">
+                        Get to know me
+                    </a>
+                </div>
+
+                <p class="hero-note">
+                    // Learning every day. Creating one project at a time.
+                </p>
+
+            </div>
+
+            <!-- Animated profile card -->
+            <div
+                class="visual-wrap"
+                aria-label="Decorative futuristic profile illustration">
+
+                <div class="orbit"></div>
+
+
+                <div class="core-card">
+
+                    <div class="core-top">
+                        <span>MY DIGITAL SPACE</span>
+
+                        <span class="window-dots" aria-hidden="true">
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </span>
+                    </div>
+
+                    <!-- Replace profile.jpg.png with your photo filename -->
+                    <div class="avatar avatar-photo">
+                        <img
+                            src="./profile.jpg.png"
+                            alt="Khristhela Mharie D. Orit"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+                        <span class="avatar-initials" aria-hidden="true">
+                            KO
+                        </span>
+                    </div>
+
+                    <h4>Khristhela Mharie</h4>
+
+                    <p>Computer Engineering Student</p>
+
+                    <div class="code-line">
+                        <span style="color:#69a9ff">const</span>
+                        goal =
+                        <span style="color:#56f2d6">"keep creating";</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- -----------------------------------------
+             4.2 ABOUT ME SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="about">
+
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow"> About me</p>
+
+                    <h4 class="section-title">
+                        ABOUT <span class="gradient-text">ME.</span>
+                    </h4>
+                </div>
+
+                <p class="section-intro">
+                    Get to know the creator behind this website.
+                </p>
+            </div>
+
+            <div class="about-grid profile-layout">
+
+                <!-- Personal profile -->
+                <article class="glass profile-panel">
+
+                    <div class="profile-photo-wrap">
+                        <img
+                            class="profile-photo"
+                            src="./profile.jpg.png"
+                            alt="Khristhela Mharie D. Orit"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+                        <div class="profile-fallback" aria-hidden="true">
+                            KO
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <h3>Khristhela Mharie D. Orit</h3>
+
+                        <p class="profile-course">
+                            BSCpE - 2A <span>·</span> Web Developer
+                        </p>
+
+                        <p>
+                            Hello! I am Khristhela Mharie D. Orit,
+                            a Second Year Computer Engineering student and the
+                            creator of this website.
+                        </p>
+
+                        <p>
+                            I created this website as a collection
+                            of my school activities and interactive projects.
+                        </p>
+
+                        <span class="profile-badge">
+                            Web Developer &amp; Creator
+                        </span>
+                    </div>
+
+                </article>
+
+                <!-- Website information -->
+                <article class="glass panel website-panel">
+
+                    <p class="eyebrow">Behind the build</p>
+
+                    <h3>About This Website</h3>
+
+                    <p>
+                        This website serves as a platform to showcase
+                        my school activities, projects, and interactive
+                        games. It is designed to provide an engaging
+                        experience for visitors.
+                    </p>
+
+                    <p>
+                        The website was developed using
+                        <strong>HTML, CSS, and JavaScript.</strong>
+                    </p>
+
+                    <p>
+                        As I continue learning, I hope to improve my
+                        problem-solving, design, and coding skills by
+                        building useful and engaging digital experiences.
+                    </p>
+
+                    <p>
+                        Explore the website, try the game, answer
+                        the questions, and enjoy the activities!
+                    </p>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.3 TOOLS AND TECHNOLOGIES SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="skills">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Tools I'm exploring</p>
+                    <h4 class="section-title">Learning by <span class="gradient-text">building.</span></h4>
+                </div>
+                <p class="section-intro">
+                    These are technologies and tools I'm learning or using for school projects.
+                    I'll keep updating this list as I gain more experience.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-html"><img src="./html.png" alt="HTML5 logo"></span>
+                    <span class="chip-copy"><strong>HTML</strong><small>Web page structure</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-css"><img src="./css.png" alt="CSS3 logo"></span>
+                    <span class="chip-copy"><strong>CSS</strong><small>Styling &amp; layouts</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-js" aria-hidden="true">JS</span>
+                    <span class="chip-copy"><strong>JavaScript</strong><small>Interactive features</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-cpp"><img src="./c++.png" alt="C++ logo"></span>
+                    <span class="chip-copy"><strong>C++</strong><small>Programming basics</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-mysql" aria-hidden="true">SQL</span>
+                    <span class="chip-copy"><strong>MySQL</strong><small>Database fundamentals</small></span>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.3.1 AI TOOLS SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="ai-tools">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">AI learning companions</p>
+                    <h4 class="section-title">Research. Reason. <span class="gradient-text">Improve.</span></h4>
+                </div>
+                <p class="section-intro">
+                    I use AI tools as learning assistants to explore ideas, support research,
+                    understand programming concepts, and improve my coding skills. I review
+                    and test suggestions so I can keep learning independently.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-openai"><img src="./chatgpt.png" alt="ChatGPT logo"></span>
+                    <span class="chip-copy"><strong>ChatGPT</strong><small>Research &amp; explanations and coding buddy</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-gemini"><img src="./gemini.png" alt="Google Gemini logo"></span>
+                    <span class="chip-copy"><strong>Google Gemini</strong><small>Exploring ideas</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-claude"><img src="./claude.png" alt="Claude logo"></span>
+                    <span class="chip-copy"><strong>Claude AI</strong><small>Reasoning &amp; coding support</small></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.3.2 LANGUAGES SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="languages">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Communication</p>
+                    <h4 class="section-title">Languages I <span class="gradient-text">speak.</span></h4>
+                </div>
+                <p class="section-intro">
+                    Languages I use to communicate, learn, and collaborate with others.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol brand-logo brand-ph" aria-hidden="true"><span></span></span>
+                    <span class="chip-copy"><strong>Filipino</strong><small>Spoken language</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol symbol-language" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></span>
+                    <span class="chip-copy"><strong>English</strong><small>Spoken language</small></span>
+                </div>
+                <div class="glass skill-chip icon-chip">
+                    <span class="chip-symbol symbol-language" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"></path></svg></span>
+                    <span class="chip-copy"><strong>Visayan languages</strong><small>Regional communication</small></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.4 SELECTED WORK / PROJECTS SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="projects">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Selected work</p>
+                    <h4 class="section-title">Ideas shaped into <span class="gradient-text">experiences.</span></h4>
+                </div>
+                <p class="section-intro">
+                    A few projects and concepts that showcase what I'm learning.
+                    Update the descriptions and links as the projects develop.
+                </p>
+            </div>
+
+            <div class="projects">
+                <!-- Project 1 -->
+                <article class="glass project">
+                    <div class="project-art">
+                        <img class="project-image" src="./techquiz.png" alt="TechQuest quiz screenshot">
+                    </div>
+                    <div class="project-content">
+                        <p class="eyebrow">01 / WEB QUIZ</p>
+                        <h3>TechQuest Quiz</h3>
+                        <p>
+                            A student-friendly quiz experience with questions,
+                            a countdown timer, and a score summary.
+                        </p>
+                        <div class="tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>School project</span>
+                        </div>
+                        <a class="project-link"href="javascript.html"
+                        >View project <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="glass project">
+                    <div class="project-art">
+                        <img class="project-image" src="./floppy.png" alt="Sky Bird Challenge game screenshot">
+                    </div>
+                    <div class="project-content">
+                        <p class="eyebrow">02 / GAME</p>
+                        <h3>Sky Bird Challenge</h3>
+                        <p>
+                            A simple browser game with score tracking, difficulty
+                            settings, pause controls, and responsive play.
+                        </p>
+                        <div class="tags">
+                            <span>JavaScript</span>
+                            <span>Game logic</span>
+                            <span>UI design</span>
+                            <span>Interactive project</span>
+                        </div>
+                        <a class="project-link" href="newbird.html">View project <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="glass project">
+                    <div class="project-art">
+                        <img class="project-image" src="./act.png" alt="Activities page project screenshot">
+                    </div>
+                    <div class="project-content">
+                        <p class="eyebrow">03 / OTHER ACTIVITIES</p>
+                        <h3>Exploration  Other Project</h3>
+                        <p>
+                            All activities and projects are part of my learning journey. So explore it.
+                        </p>
+                        <div class="tags">
+                         <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>School project</span>
+                            <span>Engineering</span>
+                            
+                        </div>
+                        <a class="project-link" href="Activities.html">View project <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.5 MY JOURNEY SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="journey">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">My journey</p>
+                    <h4 class="section-title">Small steps.<br>Real progress.</h4>
+                </div>
+                <p class="section-intro">
+                    Learning is an ongoing process. This section can grow as I complete
+                    courses, projects, and new milestones.
+                </p>
+            </div>
+
+            <div class="timeline">
+                <article class="glass timeline-item">
+                    <div class="timeline-date">⌘ &nbsp; Web foundations</div>
+                    <div>
+                        <h3>HTML · CSS · JavaScript</h3>
+                        <p>
+                            Practicing layouts, responsive pages, interactive buttons,
+                            and simple browser-based projects.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass timeline-item">
+                    <div class="timeline-date">⚡ &nbsp; Programming</div>
+                    <div>
+                        <h3>Logic · C++ · Debugging</h3>
+                        <p>
+                            Learning to break problems into smaller steps, write code,
+                            test results, and fix errors.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass timeline-item">
+                    <div class="timeline-date">◇ &nbsp; School projects</div>
+                    <div>
+                        <h3>Plan · Design · Build</h3>
+                        <p>
+                            Turning classroom concepts into practical demos and
+                            improving them through feedback.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass timeline-item">
+                    <div class="timeline-date">↗ &nbsp; What's next</div>
+                    <div>
+                        <h3>Keep learning</h3>
+                        <p>
+                            Strengthening my technical skills and building projects
+                            that solve real problems.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.6 EDUCATION JOURNEY SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="education">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Education journey</p>
+                    <h4 class="section-title">Where my journey<br><span class="gradient-text">began.</span></h4>
+                </div>
+                <p class="section-intro">
+                    From my early school years to my current Computer Engineering studies,
+                    each step has helped shape my learning journey. Years attended are not listed.
+                </p>
+            </div>
+
+            <div class="timeline">
+                <article class="glass timeline-item">
+                    <div class="timeline-date">🎓 Elementary</div>
+                    <div>
+                        <h3>  Asia Elementary School</h3>
+                        <p>My first steps in education, where I built the foundations for learning and discovery.</p>
+                    </div>
+                </article>
+
+                <article class="glass timeline-item">
+                    <div class="timeline-date">🎓 Junior High School</div>
+                    <div>
+                        <h3> St. Michael's Academy of Hinobaan, Negros Occidental</h3>
+                        <p>A stage of growth, new experiences, and developing my interests and skills.
+                            
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass timeline-item">
+                    <div class="timeline-date">🎓 Senior High School</div>
+                    <div>
+                        <h3>  St. Michael's Academy of Hinobaan, Negros Occidental</h3>
+                        <p> Taking a humss strand and graduate as a honors student. Then I further developed my knowledge and prepared for college and my future career.</p>
+                    </div>
+                </article>
+
+                <article class="glass timeline-item">
+                    <div class="timeline-date">🎓 College / University</div>
+                    <div>
+                        <h3>  Lipa City Colleges</h3>
+                        <p>Lipa City, Batangas ·</p>
+                        <p> Currently a 2nd-year Bachelor of Science in Computer Engineering student, committed to continuous learning, 
+                            improving my programming skills, and always giving my best in everything I do.
+
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- -----------------------------------------
+             4.5 CONTACT SECTION
+        ------------------------------------------ -->
+        <section class="container reveal" id="contact">
+
+            <div class="contact-card">
+
+                <div>
+                    <p class="eyebrow"> Contact</p>
+
+                    <h4 class="section-title">
+                        Get in<br>
+                        <span class="gradient-text">touch.</span>
+                    </h4>
+
+                    <p>
+                        Want to connect, share an idea, or collaborate
+                        on a project? I'd love to hear from you.
+                    </p>
+
+                    <div class="contact-actions">
+
+                        <!-- Replace with your real email address -->
+                        <a
+                            class="btn btn-primary"
+                            href="mailto:khristhelamharieorit@gmail.com"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Email me ↗
+                            khristhelamharieorit@gmail.com
+                        </a>
+
+                        <!-- Replace with your actual social profile URLs -->
+                        <a
+                            class="btn btn-ghost"
+                            href="https://github.com/"  
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            GitHub ↗
+                        </a>
+
+                        <a
+                            class="btn btn-ghost"
+                            href="https://www.linkedin.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            LinkedIn ↗
+                        </a>
+
+                        <a
+                            class="btn btn-ghost"
+                            href="https://www.facebook.com/kristhela.orit/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Facebook ↗
+                        </a>
+
+                        <a
+                            class="btn btn-ghost"
+                            href="tel:+639554761324">
+                            Call# 09554761324
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="contact-orb">
+                    <img src="./me.png" alt="Contact me">
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         5. FOOTER
+    ========================================== -->
+    <footer>
+        <div class="container footer-inner">
+
+            <span>
+                © <span id="year"></span>
+                Khristhela Mharie D. Orit. Built with curiosity.
+            </span>
+
+            <span>
+                DESIGNED FOR WHAT'S NEXT
+                <span style="color:var(--teal)">↗</span>
+            </span>
+
+        </div>
+    </footer>
+
+    <!-- =========================================
+         6. JAVASCRIPT INTERACTIONS
+    ========================================== -->
+    <script>
+        // -----------------------------------------
+        // 6.1 MOBILE NAVIGATION MENU
+        // -----------------------------------------
+
+        // Find the menu button and navigation links.
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        const themeToggle = document.getElementById("themeToggle");
+        const themeLabel = document.getElementById("themeLabel");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        const updateThemeButton = () => {
+            const isLight = document.documentElement.dataset.theme === "light";
+            themeToggle.setAttribute("aria-pressed", String(isLight));
+            themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+            themeToggle.querySelector("[aria-hidden='true']").textContent = isLight ? "☾" : "☀";
+        };
+        updateThemeButton();
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+            document.documentElement.dataset.theme = nextTheme;
+            localStorage.setItem("site-theme", nextTheme);
+            updateThemeButton();
+        });
+
+        // -----------------------------------------
+        // 6.2 AUTOMATIC FOOTER YEAR
+        // -----------------------------------------
+
+        // Display the current year automatically.
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // -----------------------------------------
+        // 6.3 SCROLL REVEAL ANIMATION
+        // -----------------------------------------
+
+        // Show sections when they enter the screen.
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+
+                        // Stop observing after the section appears.
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        // Apply the reveal animation to marked sections.
+        document.querySelectorAll(".reveal").forEach((section) => {
+            revealObserver.observe(section);
+        });
+
+
+        // -----------------------------------------
+        // 6.4 ACTIVE NAVIGATION LINK
+        // -----------------------------------------
+
+        // Find all sections and navigation links.
+        const pageSections =
+            document.querySelectorAll("main section[id]");
+
+        const sectionLinks =
+            document.querySelectorAll('.nav-links a[href^="#"]');
+
+        // Highlight the navigation link for the visible section.
+        const activeSectionObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        sectionLinks.forEach((link) => {
+                            const isActive =
+                                link.getAttribute("href") ===
+                                `#${entry.target.id}`;
+
+                            link.classList.toggle("active", isActive);
+                        });
+                    }
+                });
+            },
+            {
+                rootMargin: "-30% 0px -60% 0px"
+            }
+        );
+
+        // Watch each section as the user scrolls.
+        pageSections.forEach((section) => {
+            activeSectionObserver.observe(section);
+        });
+    </script>
+
+</body>
+</html>

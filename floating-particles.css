@@ -1,0 +1,46 @@
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .48;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(86, 242, 214, .9) 0 1px, rgba(86, 242, 214, .24) 2px, transparent 3px),
+    radial-gradient(circle at 29% 72%, rgba(105, 169, 255, .9) 0 1px, rgba(105, 169, 255, .2) 2px, transparent 3px),
+    radial-gradient(circle at 47% 36%, rgba(86, 242, 214, .75) 0 1px, rgba(86, 242, 214, .18) 2px, transparent 3px),
+    radial-gradient(circle at 64% 83%, rgba(105, 169, 255, .8) 0 1px, rgba(105, 169, 255, .2) 2px, transparent 3px),
+    radial-gradient(circle at 79% 22%, rgba(86, 242, 214, .85) 0 1px, rgba(86, 242, 214, .2) 2px, transparent 3px),
+    radial-gradient(circle at 91% 58%, rgba(105, 169, 255, .75) 0 1px, rgba(105, 169, 255, .18) 2px, transparent 3px);
+  background-repeat: no-repeat;
+  animation: particle-drift 28s ease-in-out infinite alternate, particle-twinkle 7s ease-in-out infinite;
+}
+
+@keyframes particle-drift {
+  from { transform: translate3d(-5px, 4px, 0); }
+  to { transform: translate3d(7px, -9px, 0); }
+}
+
+@keyframes particle-twinkle {
+  0%, 100% { opacity: .28; }
+  50% { opacity: .62; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+    opacity: .35;
+    transform: none;
+  }
+}
+
+@media print {
+  body::after {
+    content: none;
+  }
+}

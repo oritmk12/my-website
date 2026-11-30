@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- =====================================================
+         00. DOCUMENT SETUP
+         ===================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBayan Bites | Food Ordering</title>
+
+    <!-- =====================================================
+         01. COLOR THEME
+         ===================================================== -->
+    <style>
+        :root {
+            --bg: #10162f;
+            --surface: #151b38;
+            --surface-2: #1b2143;
+            --input: #10162f;
+            --border: #384164;
+            --text: #f5f7ff;
+            --muted: #c3c9e8;
+            --accent: #6f63f6;
+            --accent-dark: #584ee0;
+            --shadow: rgba(0, 0, 0, 0.25);
+        }
+
+        /* =====================================================
+           02. GLOBAL RESET
+           ===================================================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =====================================================
+           03. MAIN CONTAINER
+           ===================================================== */
+        .page {
+            width: min(1220px, calc(100% - 48px));
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        /* =====================================================
+           04. RESTAURANT COVER / HERO
+           ===================================================== */
+        .restaurant-cover {
+            min-height: 500px;
+            margin-top: 0;
+            border-radius: 0 0 18px 18px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 56px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(16, 19, 29, 0.25),
+                    rgba(16, 19, 29, 0.05)
+                ),
+                url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&q=85&w=1600")
+                center / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 520px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            transform: translateY(160px);
+        }
+
+        .hero-logo {
+            margin: 0 0 24px;
+            border-color: rgba(255, 255, 255, .9);
+            background: rgba(16, 22, 47, .72);
+        }
+
+        .hero-content p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-kicker {
+            margin: 0 0 12px;
+            color: #71c8ff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            margin: 0 0 16px;
+            color: #ffffff;
+            font-size: clamp(44px, 7vw, 84px);
+            line-height: .95;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            max-width: 430px;
+            margin: 0 0 28px;
+            color: #e7edff;
+            font-size: 18px;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 22px;
+            border: 1px solid #71c8ff;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #3fb9f4, #7658ee);
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .hero-button.secondary {
+            background: rgba(16, 22, 47, .62);
+        }
+
+        .hero-button.back-button {
+            border-color: rgba(231, 237, 255, .58);
+            background: rgba(16, 22, 47, .78);
+        }
+
+        .hero-button.back-button:hover {
+            background: rgba(42, 53, 91, .92);
+        }
+
+        .action-stack {
+            display: grid;
+            gap: 10px;
+        }
+
+        .action-stack .primary-button {
+            margin-top: 0;
+        }
+
+        .action-stack .back-button {
+            display: flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border: 1px solid #3b456d;
+            border-radius: 8px;
+            background: #202746;
+            color: var(--text);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .action-stack .back-button:hover {
+            background: #2a3155;
+        }
+
+        /* =====================================================
+           05. RESTAURANT INFORMATION
+           ===================================================== */
+        .restaurant-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 0 22px 22px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 2;
+        }
+
+        .restaurant-logo {
+            width: 132px;
+            height: 132px;
+            margin-top: -62px;
+            flex: 0 0 132px;
+            padding: 10px;
+            border-radius: 50%;
+            border: 6px solid #ffffff;
+            background:
+                linear-gradient(135deg, #32266f, #10162f);
+            display: grid;
+            place-items: center;
+            font-size: 52px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+            overflow: hidden;
+        }
+
+        .restaurant-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ffffff;
+            object-fit: contain;
+        }
+
+        .restaurant-details {
+            flex: 1;
+        }
+
+        .restaurant-details h1 {
+            margin: 0 0 8px;
+            color: var(--accent);
+            font-size: clamp(25px, 3vw, 38px);
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .restaurant-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .restaurant-meta strong {
+            color: var(--accent);
+        }
+
+        /* =====================================================
+           06. MENU HEADING
+           ===================================================== */
+        .menu-section {
+            padding-top: 38px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title .icon {
+            color: var(--accent);
+            font-size: 25px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        /* =====================================================
+           07. MENU CARDS
+           ===================================================== */
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            min-height: 126px;
+            display: grid;
+            grid-template-columns: 96px 1fr;
+            gap: 16px;
+            align-items: center;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            transition: transform .18s ease, border-color .18s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            border-color: #4b5265;
+        }
+
+        .menu-item img {
+            width: 96px;
+            height: 96px;
+            border-radius: 10px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-info strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .menu-info .description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 7px;
+        }
+
+        .price {
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+
+        .trend-note {
+            margin: -8px 0 22px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .menu-section + .menu-section {
+            margin-top: 38px;
+        }
+
+        /* =====================================================
+           08. ORDER PANEL
+           ===================================================== */
+        .order-panel {
+            margin-top: 38px;
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+        }
+
+        .order-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .order-title span {
+            color: var(--accent);
+            font-size: 25px;
+        }
+
+        .order-title h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        /* =====================================================
+           09. CUSTOMER NAME
+           ===================================================== */
+        .field-label {
+            display: block;
+            margin: 0 0 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .full-field {
+            margin-bottom: 26px;
+        }
+
+        /* =====================================================
+           10. ORDER FORM GRID
+           ===================================================== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.6fr .9fr;
+            gap: 20px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        select,
+        input {
+            width: 100%;
+            min-height: 50px;
+            padding: 0 14px;
+            color: var(--text);
+            background: var(--input);
+            border: 1px solid #2e3444;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #596178;
+        }
+
+        /* =====================================================
+           11. ADD ORDER BUTTON
+           ===================================================== */
+        .primary-button {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #151515;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .15s ease, transform .15s ease;
+        }
+
+        .primary-button:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================
+           12. CURRENT ORDER
+           ===================================================== */
+        .current-order {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .current-order h3 {
+            margin: 0 0 15px;
+            font-size: 18px;
+        }
+
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .order-table th,
+        .order-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-table th {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 18px 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .yellow {
+            color: var(--accent);
+        }
+
+        /* =====================================================
+           13. PAYMENT AREA
+           ===================================================== */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .secondary-button {
+            min-height: 46px;
+            border: 1px solid #3b4152;
+            border-radius: 8px;
+            background: #2a2f3e;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .secondary-button:hover {
+            background: #343a4b;
+        }
+
+        #message {
+            min-height: 20px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* =====================================================
+           14. RECEIPT
+           ===================================================== */
+        #receipt {
+            display: none;
+        }
+
+        @page {
+            size: 80mm 200mm;
+            margin: 0;
+        }
+
+        #receipt {
+            width: 80mm;
+            padding: 5mm 4mm;
+            background: #fff;
+            color: #000;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        #receipt h2 {
+            margin: 0 0 4px;
+            font-size: 18px;
+        }
+
+        #receipt p {
+            margin: 3px 0;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .line {
+            border-top: 1px dashed #000;
+            margin: 8px 0;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 4px 0;
+        }
+
+        .receipt-item {
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================
+           15. PRINT MODE
+           ===================================================== */
+        @media print {
+            html,
+            body {
+                width: 80mm;
+                margin: 0;
+                padding: 0;
+                background: #fff;
+            }
+
+            .page {
+                display: none !important;
+            }
+
+            #receipt {
+                display: block !important;
+            }
+        }
+
+        /* =====================================================
+           16. MOBILE RESPONSIVE
+           ===================================================== */
+        @media (max-width: 900px) {
+            .menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .page {
+                width: min(100% - 20px, 600px);
+            }
+
+            .restaurant-cover {
+                min-height: 440px;
+                padding: 32px 24px;
+            }
+
+            .hero-content {
+                transform: translateY(90px);
+            }
+
+            .hero-logo {
+                margin-top: 0;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(42px, 14vw, 64px);
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .restaurant-info {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+                padding-left: 10px;
+            }
+
+            .restaurant-logo {
+                margin-top: -54px;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid,
+            .payment-grid,
+            .action-row {
+                grid-template-columns: 1fr;
+            }
+
+            .order-panel {
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <!-- =====================================================
+         27. REFERENCE COLOR THEME
+         ===================================================== -->
+    <style id="referenceTheme">
+        body {
+            background:
+                linear-gradient(
+                    135deg,
+                    #10162f 0%,
+                    #171d3d 48%,
+                    #32266f 100%
+                );
+        }
+
+        .page {
+            background: transparent;
+        }
+
+        .restaurant-cover {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 13, 31, .36),
+                    rgba(8, 13, 31, .18)
+                ),
+                url("TechBayan Neon Food House.png")
+                center / cover no-repeat;
+        }
+
+        .restaurant-logo {
+            background: linear-gradient(135deg, #1c2448, #111832);
+            border-color: #10162f;
+        }
+
+        .restaurant-details h1 {
+            color: #f5f7ff;
+        }
+
+        .restaurant-meta strong,
+        .price,
+        .yellow,
+        .section-title .icon,
+        .order-title span {
+            color: #71c8ff;
+        }
+
+        .menu-item,
+        .order-panel {
+            background: rgba(21, 27, 56, .96);
+            border-color: rgba(115, 127, 180, .28);
+        }
+
+        .menu-item:hover {
+            border-color: #5c67a0;
+            box-shadow: 0 12px 30px rgba(45, 55, 130, .35);
+        }
+
+        select,
+        input {
+            background: #10162f;
+            border-color: #3a4268;
+        }
+
+        .primary-button {
+            background: linear-gradient(90deg, #3fb9f4, #7658ee);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(75, 100, 240, .28);
+        }
+
+        .primary-button:hover {
+            background: linear-gradient(90deg, #35aee9, #684de7);
+        }
+
+        .secondary-button {
+            background: #202746;
+            border-color: #3b456d;
+        }
+
+        .secondary-button:hover {
+            background: #2a3155;
+        }
+
+        .order-table th {
+            color: #c3c9e8;
+        }
+
+        .order-table th,
+        .order-table td {
+            border-color: #30385f;
+        }
+
+        #message {
+            color: #71c8ff;
+        }
+    </style>
+
+    <style id="paperSize"></style>
+
+    <link rel="stylesheet" href="./portfolio-theme.css">
+    <script src="./site-animations.js" defer></script>
+</head>
+
+<body>
+    <!-- =====================================================
+         17. PAGE CONTENT
+         ===================================================== -->
+    <div class="page">
+
+        <!-- =================================================
+             18. RESTAURANT COVER
+             ================================================= -->
+        <section class="restaurant-cover">
+            <div class="hero-content">
+                
+                <p>Delicious Filipino meals, refreshing drinks, and desserts made for every Juan.</p>
+                <div class="hero-actions">
+                    <a class="hero-button" href="#menu">View Menu</a>
+                    <a class="hero-button secondary" href="#order">Order Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             19. RESTAURANT DETAILS
+             ================================================= -->
+
+             
+        <section class="restaurant-info">
+            <div class="restaurant-logo">
+                <img src="TechBayan Bites Emblem.png" alt="TechBayan Bites Logo" width="100" height="100">
+                    
+            </div>
+
+            <div class="restaurant-details">
+                <h1>TECHBAYAN BITES</h1>
+
+                <div class="restaurant-meta">
+                    <span><strong>★</strong> 4.8 (500+ ratings)</span>
+                    <span>◷ 20–30 mins</span>
+                    <span>🚲 ₱49.00 delivery</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             20. MENU
+             ================================================= -->
+        <section class="menu-section" id="menu">
+            <div class="section-title">
+                <span class="icon">🍴</span>
+                <h2>Filipino Cuisine Menu</h2>
+            </div>
+
+            <ul class="menu">
+                <li class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1565016050896-d5f362810b48?auto=format&fit=crop&q=80&w=500" alt="Burger">
+                    <div class="menu-info">
+                        <strong>Burger</strong>
+                        <div class="description">Classic savory favorite</div>
+                        <span class="price">₱80.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&q=80&w=500" alt="Spaghetti">
+                    <div class="menu-info">
+                        <strong>Spaghetti</strong>
+                        <div class="description">Sweet-style Filipino pasta</div>
+                        <span class="price">₱70.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?auto=format&fit=crop&q=80&w=500" alt="Fried Chicken">
+                    <div class="menu-info">
+                        <strong>Fried Chicken</strong>
+                        <div class="description">Crispy and flavorful</div>
+                        <span class="price">₱100.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1499778003268-cbafc6d08bab?auto=format&fit=crop&q=80&w=500" alt="Pizza">
+                    <div class="menu-info">
+                        <strong>Pizza</strong>
+                        <div class="description">Cheesy comfort food</div>
+                        <span class="price">₱120.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=500" alt="French Fries">
+                    <div class="menu-info">
+                        <strong>French Fries</strong>
+                        <div class="description">Golden crispy side</div>
+                        <span class="price">₱50.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Halo_Halo.jpg" alt="Halo-Halo">
+                    <div class="menu-info">
+                        <strong>Halo-Halo</strong>
+                        <div class="description">Classic Filipino dessert</div>
+                        <span class="price">₱65.00</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- =================================================
+             21. TRENDING NOW
+             ================================================= -->
+        <section class="menu-section" id="trending">
+            <div class="section-title">
+                <span class="icon"></span>
+                <h2>Trending Now</h2>
+            </div>
+
+            <p class="trend-note">
+                Viral-inspired picks featuring flavors that are getting attention
+                in the Philippines and globally in 2026.
+            </p>
+
+            <ul class="menu">
+                <li class="menu-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=500"
+                        alt="Cream Latte"
+                    >
+                    <div class="menu-info">
+                        <strong>Cream Latte</strong>
+                        <div class="description">Creamy Filipino cream  café drink</div>
+                        <span class="price">₱145.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&q=80&w=500"
+                        alt="Cream Matcha"
+                    >
+                    <div class="menu-info">
+                        <strong>Cream Matcha</strong>
+                        <div class="description">cream meets creamy matcha</div>
+                        <span class="price">₱155.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&q=80&w=500"
+                        alt="Strawberry Biscoff Shake"
+                    >
+                    <div class="menu-info">
+                        <strong> StrawberryBiscoff Shake</strong>
+                        <div class="description">Strawberry shake with Biscoff flavor</div>
+                        <span class="price">₱165.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=500"
+                        alt="Matcha Cream Croffle"
+                    >
+                    <div class="menu-info">
+                        <strong>Vanilla Cream Croffle</strong>
+                        <div class="description">Crispy croffle with vanilla cream</div>
+                        <span class="price">₱135.00</span>
+                    </div>
+                </li>
+
+
+            
+            </ul>
+        </section>
+
+        <!-- =================================================
+             22. BARKADA & FAMILY MEALS
+             ================================================= -->
+        <section class="menu-section" id="bundles">
+            <div class="section-title">
+                <span class="icon"></span>
+                <h2>Barkada & Family Meals</h2>
+            </div>
+
+            <p class="trend-note">
+                Sulit na sharing meals para sa barkada, family, at special
+                celebrations — mas bongga, mas maraming servings!
+            </p>
+
+            <ul class="menu">
+                <li class="menu-item">
+                    <img
+                        src="Filipino Party Feast Platter.png"
+                        alt="Barkada Meal"
+                    >
+                    <div class="menu-info">
+                        <strong>Barkada Meal</strong>
+                        <div class="description">6 pcs fried chicken, spaghetti, fries, rice, and 4 drinks</div>
+                        <span class="price">₱899.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img
+                        src="Filipino Family Feast Spread.png"
+                        alt="Family Meal"
+                    >
+                    <div class="menu-info">
+                        <strong>Family Meal</strong>
+                        <div class="description">10 pcs chicken, 2 spaghetti, rice platter, fries, and 6 drinks</div>
+                        <span class="price">₱1,299.00</span>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <img
+                        src="Lavish Seafood Banquet Feast.png"
+                        alt="Pang-Mayaman Feast"
+                    >
+                    <div class="menu-info">
+                        <strong>Pang-Mayaman Feast</strong>
+                        <div class="description">Premium seafood, chicken, pasta, rice platter, desserts, and 8 drinks</div>
+                        <span class="price">₱3,499.00</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- =================================================
+             23. CREATE ORDER
+             ================================================= -->
+        <section class="order-panel" id="order">
+            <div class="order-title">
+                <span>🛒</span>
+                <h2>Create Order</h2>
+            </div>
+
+            <form id="orderForm">
+                <div class="full-field">
+                    <label class="field-label" for="customerName">
+                        Customer Name:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your full name"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label class="field-label" for="food">
+                            Select food item:
+                        </label>
+
+                        <select id="food" required>
+                            <option value="burger">Burger - ₱80.00</option>
+                            <option value="spaghetti">Spaghetti - ₱70.00</option>
+                            <option value="chicken">Fried Chicken - ₱100.00</option>
+                            <option value="pizza">Pizza - ₱120.00</option>
+                            <option value="fries">French Fries - ₱50.00</option>
+                            <option value="halo-halo">Halo-Halo - ₱65.00</option>
+
+                            <optgroup label=" Barkada & Family Meals">
+                                <option value="barkada-meal">Barkada Meal - ₱899.00</option>
+                                <option value="family-meal">Family Meal - ₱1,299.00</option>
+                                <option value="pang-mayaman-feast">Pang-Mayaman Feast - ₱3,499.00</option>
+                            </optgroup>
+
+                            <optgroup label="Trending Now">
+                                <option value="cream-latte">Ube Latte - ₱145.00</option>
+                                <option value="cream-matcha">Ube Matcha - ₱155.00</option>
+                                <option value="strawberry-biscoff">Strawberry Biscoff Shake - ₱165.00</option>
+                                <option value="vanilla-croffle">Vanilla Cream Croffle - ₱135.00</option>
+                                
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="quantity">
+                            Quantity:
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            min="1"
+                            max="100"
+                            step="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button class="primary-button" type="submit">
+                    ➕ Add to Order
+                </button>
+            </form>
+
+            <!-- =================================================
+                 23.1 CURRENT ORDER
+                 ================================================= -->
+            <div class="current-order">
+                <h3>Your Order</h3>
+
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Food</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderList"></tbody>
+                </table>
+
+                <div class="total-line">
+                    <span>Total</span>
+                    <span class="yellow">₱<span id="total">0.00</span></span>
+                </div>
+            </div>
+
+            <!-- =================================================
+                 23. PAYMENT
+                 ================================================= -->
+            <div class="payment-grid">
+                <div>
+                    <label class="field-label" for="paymentMethod">
+                        Payment Method:
+                    </label>
+
+                    <select id="paymentMethod" required>
+                        <option value="Cash">Cash</option>
+                        <option value="GCash">E-Wallet - GCash</option>
+                        <option value="Maya">E-Wallet - Maya</option>
+                        <option value="Bank Account">Bank Account</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label" for="payment">
+                        Amount Received:
+                    </label>
+
+                    <input
+                        type="number"
+                        id="payment"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter payment"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="field-label" for="paymentNumber">
+                        Payment Number / Reference:
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="paymentNumber"
+                        inputmode="numeric"
+                        pattern="[0-9+\-\s]{7,25}"
+                        placeholder="09XXXXXXXXX"
+                    >
+                </div>
+
+                <div>
+                    <label class="field-label">
+                        Change:
+                    </label>
+
+                    <div class="total-line">
+                        <span class="yellow">₱<span id="change">0.00</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================================================
+                 24. ORDER ACTIONS
+                 ================================================= -->
+            <div class="action-row">
+                <div class="action-stack">
+                    <button
+                        class="primary-button"
+                        type="button"
+                        onclick="calculateChange()"
+                    >
+                        🧮 Calculate Change
+                    </button>
+                    <a class="back-button" href="Activities.html">← Back to Activities</a>
+                </div>
+
+                <button
+                    class="secondary-button"
+                    type="button"
+                    onclick="printReceipt()"
+                >
+                    🖨️ Print Receipt
+                </button>
+
+                <button
+                    class="secondary-button"
+                    type="button"
+                    onclick="clearOrder()"
+                >
+                    🗑️ Clear Order
+                </button>
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+        </section>
+
+    </div>
+
+    <!-- =====================================================
+         25. PRINT RECEIPT
+         ===================================================== -->
+    <div id="receipt">
+        <div class="center">
+            <h2>BAYAN BITES</h2>
+            <p>ORDER RECEIPT</p>
+            <p id="receiptDate"></p>
+            <p>
+                CUSTOMER:
+                <strong id="receiptCustomer"></strong>
+            </p>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="receipt-row">
+            <strong>ITEM / QTY</strong>
+            <strong>AMOUNT</strong>
+        </div>
+
+        <div class="line"></div>
+
+        <div id="receiptItems"></div>
+
+        <div class="line"></div>
+
+        <div class="receipt-row">
+            <strong>TOTAL</strong>
+            <strong id="receiptTotal"></strong>
+        </div>
+
+        <div class="receipt-row">
+            <span id="receiptMethod">PAYMENT</span>
+            <span id="receiptPayment"></span>
+        </div>
+
+        <div class="receipt-row">
+            <span>REFERENCE</span>
+            <span id="receiptPaymentNumber"></span>
+        </div>
+
+        <div class="receipt-row">
+            <span>CHANGE</span>
+            <span id="receiptChange"></span>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="center">
+            <p>Thank you for your order!</p>
+            <p>Please come again.</p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         27. JAVASCRIPT
+         ===================================================== -->
+    <script>
+/* =========================================================
+   27. JAVASCRIPT - ORIGINAL ORDER SYSTEM
+   ========================================================= */
+/* =================================================
+       MENU LOCATION #3
+
+       All six menu items and correct prices.
+       Prices are stored in centavos.
+       ================================================= */
+
+    const menu = {
+
+        burger: {
+            name: "Burger",
+            price: 8000,
+            image:
+                "https://images.unsplash.com/photo-1565016050896-d5f362810b48?auto=format&fit=crop&q=80&w=800"
+        },
+
+        spaghetti: {
+            name: "Spaghetti",
+            price: 7000,
+            image:
+                "https://images.unsplash.com/photo-1598866594230-a7c12756260f?auto=format&fit=crop&q=80&w=800"
+        },
+
+        chicken: {
+            name: "Fried Chicken",
+            price: 10000,
+            image:
+                "https://images.unsplash.com/photo-1548340748-6d2b7d7da280?auto=format&fit=crop&q=80&w=800"
+        },
+
+        pizza: {
+            name: "Pizza",
+            price: 12000,
+            image:
+                "https://images.unsplash.com/photo-1499778003268-cbafc6d08bab?auto=format&fit=crop&q=80&w=800"
+        },
+
+        /* NEW ITEM #1 */
+        fries: {
+            name: "French Fries",
+            price: 5000,
+            image:
+                "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=800"
+        },
+
+        /* NEW ITEM #2 */
+        "halo-halo": {
+            name: "Halo-Halo",
+            price: 6500,
+            image:
+                "https://upload.wikimedia.org/wikipedia/commons/1/1e/Halo_Halo.jpg"
+        },
+
+        /* BARKADA & FAMILY MEALS */
+
+        "barkada-meal": {
+            name: "Barkada Meal",
+            price: 89900,
+            image:
+                "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&q=80&w=800"
+        },
+
+        "family-meal": {
+            name: "Family Meal",
+            price: 129900,
+            image:
+                "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=800"
+        },
+
+        "pang-mayaman-feast": {
+            name: "Pang-Mayaman Feast",
+            price: 349900,
+            image:
+                "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800"
+        },
+
+        /* TRENDING ITEMS - 2026 */
+
+        "cream-latte": {
+            name: "Cream Latte",
+            price: 14500,
+            image:
+                "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=800"
+        },
+
+        "cream-matcha": {
+            name: "Cream Matcha",
+            price: 15500,
+            image:
+                "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&q=80&w=800"
+        },
+
+        "strawberry-biscoff": {
+            name: "Strawberry Biscoff Shake",
+            price: 16500,
+            image:
+                "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&q=80&w=800"
+        },
+
+        "matcha-croffle": {
+            name: "Matcha Cream Croffle",
+            price: 13500,
+            image:
+                "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=800"
+        },
+
+        
+    };
+
+
+    let orders = [];
+
+    let total = 0;
+
+
+    /* =================================================
+       MONEY
+       ================================================= */
+
+    function money(amount) {
+
+        return (amount / 100).toFixed(2);
+
+    }
+
+
+    /* =================================================
+       FORM SUBMISSION
+       ================================================= */
+
+    document
+        .getElementById("orderForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                addOrder();
+
+            }
+        );
+
+
+    /* =================================================
+       PAYMENT INPUT
+       ================================================= */
+
+    document
+        .getElementById("payment")
+        .addEventListener(
+            "input",
+            function() {
+
+                document
+                    .getElementById("change")
+                    .textContent = "0.00";
+
+                document
+                    .getElementById("message")
+                    .textContent = "";
+
+            }
+        );
+
+
+    /* =================================================
+       ADD ORDER
+       ================================================= */
+
+    function addOrder() {
+
+        let food =
+            document.getElementById("food").value;
+
+
+        let quantity =
+            Number(
+                document.getElementById("quantity").value
+            );
+
+
+        let message =
+            document.getElementById("message");
+
+
+        /* QUANTITY VALIDATION */
+
+        if (
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            quantity > 100
+        ) {
+
+            message.textContent =
+                "Enter a whole number from 1 to 100.";
+
+            return;
+
+        }
+
+
+        /* FOOD VALIDATION */
+
+        if (!menu[food]) {
+
+            message.textContent =
+                "Please select a valid menu item.";
+
+            return;
+
+        }
+
+
+        let foodName =
+            menu[food].name;
+
+
+        let price =
+            menu[food].price;
+
+
+        let subtotal =
+            price * quantity;
+
+
+        /* ADD TO ARRAY */
+
+        orders.push({
+
+            name: foodName,
+
+            price: price,
+
+            quantity: quantity,
+
+            subtotal: subtotal
+
+        });
+
+
+        /* UPDATE TOTAL */
+
+        total =
+            total + subtotal;
+
+
+        /* ADD TABLE ROW */
+
+        let row =
+            document
+                .getElementById("orderList")
+                .insertRow();
+
+
+        row.insertCell(0)
+            .textContent = foodName;
+
+
+        row.insertCell(1)
+            .textContent =
+            "₱" + money(price);
+
+
+        row.insertCell(2)
+            .textContent = quantity;
+
+
+        row.insertCell(3)
+            .textContent =
+            "₱" + money(subtotal);
+
+
+        /* UPDATE TOTAL DISPLAY */
+
+        document
+            .getElementById("total")
+            .textContent =
+            money(total);
+
+
+        /* RESET QUANTITY */
+
+        document
+            .getElementById("quantity")
+            .value = 1;
+
+
+        /* RESET PAYMENT */
+
+        document
+            .getElementById("payment")
+            .value = "";
+
+
+        document
+            .getElementById("change")
+            .textContent = "0.00";
+
+
+        message.textContent =
+            foodName +
+            " added to your order.";
+
+    }
+
+
+    /* =================================================
+       CALCULATE CHANGE
+       ================================================= */
+
+    function calculateChange() {
+
+        let paymentInput =
+            document.getElementById("payment");
+
+
+        let message =
+            document.getElementById("message");
+
+
+        document
+            .getElementById("change")
+            .textContent = "0.00";
+
+
+        /* NO ORDER */
+
+        if (orders.length === 0) {
+
+            message.textContent =
+                "Please add an order first.";
+
+            return null;
+
+        }
+
+
+        /* PAYMENT VALIDATION */
+
+        if (
+            !paymentInput.checkValidity() ||
+            paymentInput.value === "" ||
+            !Number.isFinite(
+                Number(paymentInput.value)
+            )
+        ) {
+
+            message.textContent =
+                "Enter a valid payment amount.";
+
+            return null;
+
+        }
+
+
+        /* CONVERT TO CENTAVOS */
+
+        let payment =
+            Math.round(
+                Number(paymentInput.value) * 100
+            );
+
+
+        /* SAFE NUMBER CHECK */
+
+        if (!Number.isSafeInteger(payment)) {
+
+            message.textContent =
+                "Payment amount is too large.";
+
+            return null;
+
+        }
+
+
+        /* INSUFFICIENT PAYMENT */
+
+        if (payment < total) {
+
+            message.textContent =
+                "Insufficient payment. Add ₱" +
+                money(total - payment) +
+                ".";
+
+            return null;
+
+        }
+
+
+        /* CHANGE */
+
+        let change =
+            payment - total;
+
+
+        document
+            .getElementById("change")
+            .textContent =
+            money(change);
+
+
+        message.textContent =
+            "Payment is sufficient. Ready to print.";
+
+
+        return {
+
+            payment: payment,
+
+            change: change
+
+        };
+
+    }
+
+
+    /* =================================================
+       PREPARE RECEIPT
+       ================================================= */
+
+    function prepareReceipt(result) {
+
+        let customerName =
+            document
+                .getElementById("customerName")
+                .value
+                .trim();
+
+
+        /* CUSTOMER */
+
+        document
+            .getElementById("receiptCustomer")
+            .textContent =
+            customerName;
+
+
+        /* DATE */
+
+        document
+            .getElementById("receiptDate")
+            .textContent =
+            new Date()
+                .toLocaleString("en-PH");
+
+
+        /* RECEIPT ITEMS */
+
+        let receiptItems =
+            document
+                .getElementById("receiptItems");
+
+
+        receiptItems.innerHTML = "";
+
+
+        /* LOOP ORDERS */
+
+        for (
+            let i = 0;
+            i < orders.length;
+            i++
+        ) {
+
+            let item =
+                orders[i];
+
+
+            let itemBox =
+                document.createElement("div");
+
+
+            itemBox.className =
+                "receipt-item";
+
+
+            /* ITEM NAME */
+
+            let name =
+                document.createElement("p");
+
+
+            name.textContent =
+                item.name;
+
+
+            /* ITEM DETAILS */
+
+            let details =
+                document.createElement("div");
+
+
+            details.className =
+                "receipt-row";
+
+
+            /* QUANTITY AND PRICE */
+
+            let quantityPrice =
+                document.createElement("span");
+
+
+            quantityPrice.textContent =
+                item.quantity +
+                " x ₱" +
+                money(item.price);
+
+
+            /* SUBTOTAL */
+
+            let subtotal =
+                document.createElement("span");
+
+
+            subtotal.textContent =
+                "₱" +
+                money(item.subtotal);
+
+
+            /* ADD DETAILS */
+
+            details.appendChild(
+                quantityPrice
+            );
+
+
+            details.appendChild(
+                subtotal
+            );
+
+
+            /* ADD TO ITEM BOX */
+
+            itemBox.appendChild(
+                name
+            );
+
+
+            itemBox.appendChild(
+                details
+            );
+
+
+            /* ADD TO RECEIPT */
+
+            receiptItems.appendChild(
+                itemBox
+            );
+
+        }
+
+
+        /* TOTAL */
+
+        document
+            .getElementById("receiptTotal")
+            .textContent =
+            "PHP " +
+            money(total);
+
+
+        /* PAYMENT METHOD AND AMOUNT */
+
+        document
+            .getElementById("receiptMethod")
+            .textContent =
+            document
+                .getElementById("paymentMethod")
+                .value;
+
+        document
+            .getElementById("receiptPayment")
+            .textContent =
+            "PHP " +
+            money(result.payment);
+
+
+        document
+            .getElementById("receiptPaymentNumber")
+            .textContent =
+            document
+                .getElementById("paymentNumber")
+                .value ||
+            "N/A";
+
+
+        /* CHANGE */
+
+        document
+            .getElementById("receiptChange")
+            .textContent =
+            "PHP " +
+            money(result.change);
+
+    }
+
+
+    /* =================================================
+       DYNAMIC 80MM RECEIPT HEIGHT
+       ================================================= */
+
+    function setReceiptPaperSize() {
+
+        let receipt =
+            document.getElementById("receipt");
+
+
+        receipt.classList.add(
+            "measuring"
+        );
+
+
+        /* CSS PIXELS */
+
+        let heightInPixels =
+            receipt
+                .getBoundingClientRect()
+                .height;
+
+
+        /* CONVERT PX TO MM */
+
+        let heightInMillimeters =
+            heightInPixels *
+            25.4 /
+            96;
+
+
+        /* SMALL ALLOWANCE */
+
+        let paperHeight =
+            Math.max(
+                100,
+                Math.ceil(
+                    heightInMillimeters + 5
+                )
+            );
+
+
+        receipt.classList.remove(
+            "measuring"
+        );
+
+
+        /* UPDATE PRINT PAGE */
+
+        document
+            .getElementById("paperSize")
+            .textContent =
+            "@page { size: 80mm " +
+            paperHeight +
+            "mm; margin: 0; }";
+
+    }
+
+
+    /* =================================================
+       PRINT RECEIPT
+       ================================================= */
+
+    function printReceipt() {
+
+        let customerName =
+            document
+                .getElementById("customerName");
+
+
+        /* CUSTOMER NAME REQUIRED */
+
+        if (
+            !customerName.checkValidity() ||
+            customerName.value.trim() === ""
+        ) {
+
+            customerName.reportValidity();
+
+
+            document
+                .getElementById("message")
+                .textContent =
+                "Customer name is required before printing.";
+
+
+            customerName.focus();
+
+
+            return;
+
+        }
+
+
+        /* ORDER REQUIRED */
+
+        if (orders.length === 0) {
+
+            document
+                .getElementById("message")
+                .textContent =
+                "Please add an order first.";
+
+            return;
+
+        }
+
+
+        /* CALCULATE PAYMENT */
+
+        let result =
+            calculateChange();
+
+
+        if (result === null) {
+
+            return;
+
+        }
+
+
+        /* PREPARE */
+
+        prepareReceipt(
+            result
+        );
+
+
+        /* SIZE */
+
+        setReceiptPaperSize();
+
+
+        /* PRINT */
+
+        window.print();
+
+    }
+
+
+    /* =================================================
+       CLEAR ORDER
+       ================================================= */
+
+    function clearOrder() {
+
+        /* RESET DATA */
+
+        orders = [];
+
+        total = 0;
+
+
+        /* CLEAR TABLE */
+
+        document
+            .getElementById("orderList")
+            .innerHTML = "";
+
+
+        /* RESET TOTAL */
+
+        document
+            .getElementById("total")
+            .textContent = "0.00";
+
+
+        /* RESET QUANTITY */
+
+        document
+            .getElementById("quantity")
+            .value = 1;
+
+
+        /* RESET PAYMENT */
+
+        document
+            .getElementById("payment")
+            .value = "";
+
+
+        /* RESET CHANGE */
+
+        document
+            .getElementById("change")
+            .textContent = "0.00";
+
+
+        /* RESET CUSTOMER */
+
+        document
+            .getElementById("customerName")
+            .value = "";
+
+
+        /* CLEAR RECEIPT */
+
+        document
+            .getElementById("receiptItems")
+            .innerHTML = "";
+
+
+        document
+            .getElementById("receiptTotal")
+            .textContent = "";
+
+
+        document
+            .getElementById("receiptPayment")
+            .textContent = "";
+
+
+        document
+            .getElementById("receiptPaymentNumber")
+            .textContent = "";
+
+
+        document
+            .getElementById("paymentNumber")
+            .value = "";
+
+
+        document
+            .getElementById("receiptMethod")
+            .textContent = "PAYMENT";
+
+
+        document
+            .getElementById("paymentMethod")
+            .value = "Cash";
+
+
+        document
+            .getElementById("receiptChange")
+            .textContent = "";
+
+
+        document
+            .getElementById("receiptDate")
+            .textContent = "";
+
+
+        document
+            .getElementById("receiptCustomer")
+            .textContent = "";
+
+
+        /* MESSAGE */
+
+        document
+            .getElementById("message")
+            .textContent =
+            "Order cleared.";
+
+    }
+    </script>
+</body>
+</html>

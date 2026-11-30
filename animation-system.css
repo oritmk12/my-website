@@ -1,0 +1,195 @@
+:root {
+  --motion-ease: cubic-bezier(.22, .72, .24, 1);
+  --motion-fast: 220ms;
+  --motion-normal: 620ms;
+}
+
+html.motion-enabled main {
+  animation: site-page-enter 520ms var(--motion-ease) both;
+}
+
+html.motion-enabled [data-motion-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--motion-normal) var(--motion-ease),
+    transform var(--motion-normal) var(--motion-ease);
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+html.motion-enabled [data-motion-reveal].motion-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.motion-enabled .activity-card,
+html.motion-enabled .game-card,
+html.motion-enabled .goal-card,
+html.motion-enabled .contact-card,
+html.motion-enabled .glass,
+html.motion-enabled .surface,
+html.motion-enabled .core-card,
+html.motion-enabled .code-sample {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
+}
+
+html.motion-enabled .activity-card:hover,
+html.motion-enabled .game-card:hover,
+html.motion-enabled .goal-card:hover,
+html.motion-enabled .contact-card:hover,
+html.motion-enabled .glass:hover,
+html.motion-enabled .surface:hover,
+html.motion-enabled .core-card:hover,
+html.motion-enabled .code-sample:hover {
+  transform: translateY(-5px);
+  border-color: rgba(86, 242, 214, .42);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .28), 0 0 30px rgba(86, 242, 214, .14);
+  background-color: rgba(13, 38, 55, .88);
+}
+
+html.motion-enabled .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+html.motion-enabled .activities-page nav {
+  position: relative;
+}
+
+html.motion-enabled .site-header::after,
+html.motion-enabled .activities-page nav::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(86, 242, 214, .7), rgba(105, 169, 255, .55), transparent);
+  background-size: 220% 100%;
+  content: "";
+  opacity: .62;
+  pointer-events: none;
+  animation: accent-line-sweep 9s linear infinite;
+}
+
+html.motion-enabled .eyebrow::before,
+html.motion-enabled .terminal-label .pulse {
+  animation: accent-glow-pulse 4.8s ease-in-out infinite;
+}
+
+html.motion-enabled .icon-circle {
+  animation: activities-icon-float 3.6s ease-in-out infinite, icon-glow-pulse 5.2s ease-in-out infinite;
+}
+
+html.motion-enabled .game-card:nth-child(even) .icon-circle {
+  animation-delay: -1.8s, -2.6s;
+}
+
+html.motion-enabled .activities-page .game-card[data-motion-reveal] {
+  animation: none;
+}
+
+html.motion-enabled .nav-action svg {
+  animation: icon-glow-pulse 5.2s ease-in-out infinite;
+}
+
+html.motion-enabled .core-card,
+html.motion-enabled .code-sample {
+  position: relative;
+  overflow: hidden;
+}
+
+html.motion-enabled .core-card::after,
+html.motion-enabled .code-sample::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(86, 242, 214, .07) 49%,
+    rgba(105, 169, 255, .1) 50%,
+    transparent 58%,
+    transparent 100%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-120%);
+  animation: scanner-sweep 12s ease-in-out infinite;
+}
+
+html.motion-enabled [data-typewriter] {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  animation: tagline-type 1.55s steps(13, end) .35s both;
+}
+
+@keyframes site-page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes accent-line-sweep {
+  to { background-position: -220% 0; }
+}
+
+@keyframes accent-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(86, 242, 214, .22)); }
+  50% { filter: drop-shadow(0 0 7px rgba(86, 242, 214, .58)); }
+}
+
+@keyframes icon-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(86, 242, 214, .08)); }
+  50% { filter: drop-shadow(0 0 6px rgba(86, 242, 214, .38)); }
+}
+
+@keyframes scanner-sweep {
+  0%, 72%, 100% { transform: translateX(-120%); }
+  90% { transform: translateX(120%); }
+}
+
+@keyframes tagline-type {
+  from { width: 0; }
+  to { width: 13ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-enabled *,
+  html.motion-enabled *::before,
+  html.motion-enabled *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  html.motion-enabled [data-motion-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  html.motion-enabled main,
+  html.motion-enabled [data-motion-reveal] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  html.motion-enabled .core-card::after,
+  html.motion-enabled .code-sample::after,
+  html.motion-enabled .site-header::after,
+  html.motion-enabled .activities-page nav::after {
+    display: none;
+  }
+}

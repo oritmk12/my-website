@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Marimar game</title>
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 12px 40px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #050b1e;
+            background-image:
+                radial-gradient(circle at 50% 28%, rgba(0, 128, 255, 0.2), transparent 32%),
+                radial-gradient(circle at 12% 82%, rgba(124, 58, 237, 0.16), transparent 28%),
+                linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(145deg, #050b1e, #0b1733 55%, #081126);
+            background-size: auto, auto, 38px 38px, 38px 38px, auto;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #e2e8f0;
+            text-shadow: 0 2px 8px rgba(15, 23, 42, 0.5);
+        }
+
+        .game-console {
+            position: relative;
+            isolation: isolate;
+            width: min(100%, 760px);
+            margin: 0 auto;
+            padding: 28px clamp(16px, 4vw, 36px) 30px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 24px;
+            background:
+                linear-gradient(145deg, rgba(12, 29, 61, 0.92), rgba(4, 12, 32, 0.94));
+            box-shadow:
+                0 28px 80px rgba(0, 0, 0, 0.42),
+                inset 0 1px rgba(255, 255, 255, 0.06),
+                0 0 50px rgba(14, 165, 233, 0.1);
+        }
+
+        .game-console::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            opacity: 0.35;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(to bottom, black, transparent 75%);
+        }
+
+        .console-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: #8da8cf;
+            font-size: 0.68rem;
+            font-weight: bold;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .console-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #86efac;
+        }
+
+        .console-status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.85);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 0;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #7dd3fc;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(59, 130, 246, 0.32);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin: 0 0 8px;
+            color: #f8fafc;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+        }
+
+        h1 span {
+            color: #38bdf8;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin: 8px;
+            color: #dbeafe;
+        }
+
+        .game-subtitle {
+            margin: 0 0 24px;
+            color: #9bb2d5;
+            font-size: 0.95rem;
+        }
+
+        .game-hud {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        #score {
+            display: inline-block;
+            min-width: 38px;
+            font-size: 1.55rem;
+            color: #f8fafc;
+        }
+
+        .score-panel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            padding: 7px 16px;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 999px;
+            background: rgba(8, 24, 52, 0.72);
+            color: #9bb2d5;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+        }
+
+        #level {
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #7dd3fc;
+            margin: 0;
+            padding: 11px 16px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 999px;
+            background: rgba(8, 24, 52, 0.72);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.1);
+        }
+
+        #game {
+            position: relative;
+            width: min(100%, 550px);
+            aspect-ratio: 1;
+            height: auto;
+            margin: 0 auto 18px;
+            display: grid;
+            gap: 6px;
+            padding: 12px;
+            border-radius: 20px;
+            background: rgba(2, 8, 24, 0.88);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.38),
+                0 0 32px rgba(14, 165, 233, 0.16),
+                inset 0 0 24px rgba(14, 165, 233, 0.06);
+            touch-action: manipulation;
+        }
+
+        #game::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(125, 211, 252, 0.13);
+            border-radius: 14px;
+            pointer-events: none;
+        }
+
+        .box {
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.15);
+        }
+
+        .box:hover {
+            z-index: 1;
+            transform: scale(0.97);
+            border-color: white;
+            box-shadow: 0 0 18px rgba(125, 211, 252, 0.7), inset 0 0 14px rgba(255, 255, 255, 0.22);
+        }
+
+        .box:active {
+            transform: scale(0.94);
+        }
+
+        button {
+            width: min(100%, 340px);
+            min-height: 50px;
+            padding: 14px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 1px solid rgba(125, 211, 252, 0.6);
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.28), inset 0 1px rgba(255, 255, 255, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 14px 34px rgba(37, 99, 235, 0.42), 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        #message {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+            color: #fde68a;
+            margin: 10px 0 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 8px 30px;
+            }
+
+            .game-console {
+                padding: 20px 14px 22px;
+                border-radius: 18px;
+            }
+
+            .console-topline {
+                font-size: 0.58rem;
+                letter-spacing: 0.1em;
+            }
+
+            #game {
+                gap: 5px;
+                padding: 9px;
+                border-radius: 15px;
+            }
+
+            .box {
+                border-radius: 6px;
+            }
+
+            .game-controls {
+                flex-direction: column;
+            }
+
+            .game-controls button,
+            .game-controls .back-btn {
+                width: 100%;
+                max-width: 340px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+ 
+    <link rel="stylesheet" href="./portfolio-theme.css">
+    <script src="./site-animations.js" defer></script>
+</head>
+ 
+<body>
+
+ 
+    <main class="game-console">
+    <div class="console-topline">
+        <span>Arcade system · 01</span>
+        <span class="console-status">System ready</span>
+    </div>
+
+    <h1>Marimar <span>game</span></h1>
+ 
+    <p class="game-subtitle">Find the tile with a different color</p>
+ 
+    <div class="game-hud">
+        <h2 class="score-panel">SCORE <span id="score">0</span></h2>
+ 
+    <div id="level">Level: 4 × 4 </div>
+    </div>
+ 
+    <div id="game"></div>
+ 
+    <p id="message">Press TARA LARO to begin</p>
+ 
+    <div class="game-controls">
+        <button onclick="startGame()">TARA LARO</button>
+
+        <a href="Activities.html" class="back-btn">← Back to game</a>
+    </div>
+    </main>
+
+    
+ 
+ 
+<script>
+ 
+var score = 0;
+var gridSize = 4;
+ 
+ 
+function startGame() {
+ 
+    score = 0;
+    gridSize = 4;
+ 
+    document.getElementById("score").innerHTML = score;
+ 
+    document.getElementById("message").innerHTML =
+        "Find the different color";
+ 
+    newRound();
+}
+ 
+ 
+function newRound() {
+ 
+    var game = document.getElementById("game");
+ 
+    game.innerHTML = "";
+ 
+    game.style.gridTemplateColumns =
+        "repeat(" + gridSize + ", 1fr)";
+ 
+    game.style.gridTemplateRows =
+        "repeat(" + gridSize + ", 1fr)";
+ 
+    document.getElementById("level").innerHTML =
+        "Level: " + gridSize + " × " + gridSize;
+ 
+ 
+    var colors = [
+ 
+        [255, 0, 0],
+        [0, 120, 255],
+        [0, 180, 80],
+        [150, 0, 200],
+        [255, 140, 0],
+        [255, 200, 0],
+        [0, 180, 180],
+        [112, 128, 144],
+        [0, 128, 128]
+ 
+    ];
+ 
+ 
+    var color =
+        colors[Math.floor(Math.random() * colors.length)];
+ 
+ 
+    var r = color[0];
+    var g = color[1];
+    var b = color[2];
+ 
+ 
+    var difference;
+ 
+    if (score < 3) {
+ 
+        difference = 60;
+ 
+    }
+    else if (score < 6) {
+ 
+        difference = 50;
+ 
+    }
+    else if (score < 10) {
+ 
+        difference = 40;
+ 
+    }
+    else if (score < 15) {
+ 
+        difference = 32;
+ 
+    }
+    else if (score < 20) {
+ 
+        difference = 25;
+ 
+    }
+    else if (score < 30) {
+ 
+        difference = 20;
+ 
+    }
+    else {
+ 
+        difference = 15;
+ 
+    }
+ 
+ 
+    var differentR;
+    var differentG;
+    var differentB;
+ 
+ 
+    if (
+        r + difference <= 255 &&
+        g + difference <= 255 &&
+        b + difference <= 255
+    ) {
+ 
+        differentR = r + difference;
+        differentG = g + difference;
+        differentB = b + difference;
+ 
+    }
+    else {
+ 
+        differentR = Math.max(0, r - difference);
+        differentG = Math.max(0, g - difference);
+        differentB = Math.max(0, b - difference);
+ 
+    }
+ 
+ 
+    var totalBoxes = gridSize * gridSize;
+ 
+    var answer =
+        Math.floor(Math.random() * totalBoxes);
+ 
+ 
+    for (var i = 0; i < totalBoxes; i++) {
+ 
+        var box =
+            document.createElement("div");
+ 
+        box.className = "box";
+ 
+ 
+        if (i == answer) {
+ 
+            box.style.backgroundColor =
+                "rgb(" +
+                differentR + "," +
+                differentG + "," +
+                differentB +
+                ")";
+ 
+ 
+            box.onclick = function() {
+ 
+                score++;
+ 
+                document.getElementById("score")
+                    .innerHTML = score;
+ 
+                document.getElementById("message")
+                    .innerHTML = "TAMA!";
+ 
+ 
+                if (score % 5 == 0) {
+ 
+                    gridSize++;
+ 
+                }
+ 
+                newRound();
+ 
+            };
+ 
+        }
+ 
+        else {
+ 
+            box.style.backgroundColor =
+                "rgb(" +
+                r + "," +
+                g + "," +
+                b +
+                ")";
+ 
+ 
+            box.onclick = function() {
+ 
+                document.getElementById("message")
+                    .innerHTML =
+                    "Mali! ulit ka.";
+ 
+            };
+ 
+        }
+ 
+ 
+        game.appendChild(box);
+ 
+    }
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>

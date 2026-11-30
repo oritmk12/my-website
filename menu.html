@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering System</title>
+ 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+ 
+        main {
+            max-width: 650px;
+            margin: auto;
+        }
+ 
+        select, input, button {
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+ 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+ 
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+ 
+        button {
+            cursor: pointer;
+        }
+ 
+        #receipt {
+            display: none;
+        }
+ 
+       
+        @page {
+            size: 80mm 200mm;
+            margin: 0;
+        }
+ 
+        @media print {
+            html, body {
+                width: 80mm;
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+ 
+            main {
+                display: none;
+            }
+ 
+            #receipt {
+                display: block;
+            }
+        }
+ 
+ 
+        #receipt {
+            box-sizing: border-box;
+            width: 80mm;
+            padding: 5mm 4mm;
+            background: white;
+            color: black;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+ 
+        #receipt h2 {
+            margin: 0 0 4px;
+            font-size: 18px;
+        }
+ 
+        #receipt p {
+            margin: 3px 0;
+        }
+ 
+        .center {
+            text-align: center;
+        }
+ 
+        .line {
+            border-top: 1px dashed black;
+            margin: 8px 0;
+        }
+ 
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 4px 0;
+        }
+ 
+        .receipt-row span:last-child,
+        .receipt-row strong:last-child {
+            white-space: nowrap;
+        }
+ 
+        .receipt-item {
+            margin-bottom: 8px;
+            break-inside: avoid;
+        }
+ 
+        .receipt-summary {
+            break-inside: avoid;
+        }
+ 
+               #receipt.measuring {
+            display: block;
+            position: absolute;
+            left: -10000px;
+            top: 0;
+        }
+    </style>
+ 
+    <style id="paperSize"></style>
+    <link rel="stylesheet" href="./portfolio-theme.css">
+    <script src="./site-animations.js" defer></script>
+</head>
+ 
+<body>
+    <main>
+        <h1>Food Ordering System</h1>
+ 
+        <h2>Menu</h2>
+ 
+        <ul>
+            <li>Burger - ₱80.00</li>
+            <li>Spaghetti - ₱70.00</li>
+            <li>Fried Chicken - ₱100.00</li>
+            <li>Pizza - ₱120.00</li>
+        </ul>
+ 
+        <form id="orderForm">
+            <label for="food">Select food:</label><br>
+ 
+            <select id="food">
+                <option value="burger">Burger</option>
+                <option value="spaghetti">Spaghetti</option>
+                <option value="chicken">Fried Chicken</option>
+                <option value="pizza">Pizza</option>
+            </select>
+ 
+            <br>
+ 
+            <label for="quantity">Quantity:</label><br>
+ 
+            <input
+                type="number"
+                id="quantity"
+                min="1"
+                max="100"
+                step="1"
+                value="1"
+                required
+            >
+ 
+            <br>
+ 
+            <button type="submit">Add Order</button>
+        </form>
+ 
+        <h2>Your Order</h2>
+ 
+        <table>
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+ 
+            <tbody id="orderList"></tbody>
+        </table>
+ 
+        <h3>Total: ₱<span id="total">0.00</span></h3>
+ 
+        <h2>Payment</h2>
+ 
+        <label for="payment">Amount received (₱):</label><br>
+ 
+        <input
+            type="number"
+            id="payment"
+            min="0"
+            step="0.01"
+            placeholder="Enter payment"
+            required
+        >
+ 
+        <br>
+ 
+        <button type="button" onclick="calculateChange()">
+            Calculate Change
+        </button>
+ 
+        <h3>Change: ₱<span id="change">0.00</span></h3>
+ 
+        <button type="button" onclick="printReceipt()">
+            Print Receipt
+        </button>
+ 
+        <button type="button" onclick="clearOrder()">
+            Clear Order
+        </button>
+ 
+        <p id="message" aria-live="polite"></p>
+    </main>
+ 
+ 
+    <div id="receipt">
+        <div class="center">
+            <h2>FOOD CORNER</h2>
+            <p>ORDER RECEIPT</p>
+            <p id="receiptDate"></p>
+        </div>
+ 
+        <div class="line"></div>
+ 
+        <div class="receipt-row">
+            <strong>ITEM / QTY</strong>
+            <strong>AMOUNT</strong>
+        </div>
+ 
+        <div class="line"></div>
+ 
+        <div id="receiptItems"></div>
+ 
+        <div class="receipt-summary">
+            <div class="line"></div>
+ 
+            <div class="receipt-row">
+                <strong>TOTAL</strong>
+                <strong id="receiptTotal"></strong>
+            </div>
+ 
+            <div class="receipt-row">
+                <span>CASH</span>
+                <span id="receiptPayment"></span>
+            </div>
+ 
+            <div class="receipt-row">
+                <span>CHANGE</span>
+                <span id="receiptChange"></span>
+            </div>
+ 
+            <div class="line"></div>
+ 
+            <div class="center">
+                <p>Thank you for your order!</p>
+                <p>Please come again.</p>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        let orders = [];
+        let total = 0;
+ 
+        // Money is stored in centavos.
+        function money(amount) {
+            return (amount / 100).toFixed(2);
+        }
+ 
+        document.getElementById("orderForm").addEventListener(
+            "submit",
+            function(event) {
+                event.preventDefault();
+                addOrder();
+            }
+        );
+ 
+        document.getElementById("payment").addEventListener(
+            "input",
+            function() {
+                document.getElementById("change").textContent = "0.00";
+                document.getElementById("message").textContent = "";
+            }
+        );
+ 
+        function addOrder() {
+            let food = document.getElementById("food").value;
+            let quantity = Number(
+                document.getElementById("quantity").value
+            );
+ 
+            let foodName = "";
+            let price = 0;
+ 
+            if (!Number.isInteger(quantity) ||
+                quantity < 1 || quantity > 100) {
+                document.getElementById("message").textContent =
+                    "Enter a whole number from 1 to 100.";
+                return;
+            }
+ 
+            if (food === "burger") {
+                foodName = "Burger";
+                price = 8000;
+            } else if (food === "spaghetti") {
+                foodName = "Spaghetti";
+                price = 7000;
+            } else if (food === "chicken") {
+                foodName = "Fried Chicken";
+                price = 10000;
+            } else if (food === "pizza") {
+                foodName = "Pizza";
+                price = 12000;
+            } else {
+                return;
+            }
+ 
+            let subtotal = price * quantity;
+ 
+            orders.push({
+                name: foodName,
+                price: price,
+                quantity: quantity,
+                subtotal: subtotal
+            });
+ 
+            total = total + subtotal;
+ 
+            let row = document.getElementById("orderList").insertRow();
+ 
+            row.insertCell(0).textContent = foodName;
+            row.insertCell(1).textContent = "₱" + money(price);
+            row.insertCell(2).textContent = quantity;
+            row.insertCell(3).textContent = "₱" + money(subtotal);
+ 
+            document.getElementById("total").textContent = money(total);
+            document.getElementById("quantity").value = 1;
+ 
+            document.getElementById("payment").value = "";
+            document.getElementById("change").textContent = "0.00";
+ 
+            document.getElementById("message").textContent =
+                foodName + " added to your order.";
+        }
+ 
+        function calculateChange() {
+            let paymentInput = document.getElementById("payment");
+            let message = document.getElementById("message");
+ 
+            document.getElementById("change").textContent = "0.00";
+ 
+            if (orders.length === 0) {
+                message.textContent = "Please add an order first.";
+                return null;
+            }
+ 
+            if (!paymentInput.checkValidity() ||
+                !Number.isFinite(Number(paymentInput.value))) {
+                message.textContent =
+                    "Enter a valid payment with up to two decimal places.";
+                return null;
+            }
+ 
+            let payment = Math.round(Number(paymentInput.value) * 100);
+ 
+            if (!Number.isSafeInteger(payment)) {
+                message.textContent = "Payment amount is too large.";
+                return null;
+            }
+ 
+            if (payment < total) {
+                message.textContent =
+                    "Insufficient payment. Add ₱" +
+                    money(total - payment) + ".";
+                return null;
+            }
+ 
+            let change = payment - total;
+ 
+            document.getElementById("change").textContent = money(change);
+            message.textContent = "Payment is sufficient. Ready to print.";
+ 
+            return {
+                payment: payment,
+                change: change
+            };
+        }
+ 
+        function prepareReceipt(result) {
+            document.getElementById("receiptDate").textContent =
+                new Date().toLocaleString("en-PH");
+ 
+            let receiptItems = document.getElementById("receiptItems");
+            receiptItems.innerHTML = "";
+ 
+            for (let i = 0; i < orders.length; i++) {
+                let item = orders[i];
+ 
+                let itemBox = document.createElement("div");
+                itemBox.className = "receipt-item";
+ 
+                let name = document.createElement("p");
+                name.textContent = item.name;
+ 
+                let details = document.createElement("div");
+                details.className = "receipt-row";
+ 
+                let quantityPrice = document.createElement("span");
+                quantityPrice.textContent =
+                    item.quantity + " x " + money(item.price);
+ 
+                let subtotal = document.createElement("span");
+                subtotal.textContent = money(item.subtotal);
+ 
+                details.appendChild(quantityPrice);
+                details.appendChild(subtotal);
+ 
+                itemBox.appendChild(name);
+                itemBox.appendChild(details);
+ 
+                receiptItems.appendChild(itemBox);
+            }
+ 
+            document.getElementById("receiptTotal").textContent =
+                "PHP " + money(total);
+ 
+            document.getElementById("receiptPayment").textContent =
+                "PHP " + money(result.payment);
+ 
+            document.getElementById("receiptChange").textContent =
+                "PHP " + money(result.change);
+        }
+ 
+        function setReceiptPaperSize() {
+            let receipt = document.getElementById("receipt");
+ 
+            receipt.classList.add("measuring");
+ 
+            // Convert CSS pixels to millimeters.
+            let heightInPixels = receipt.getBoundingClientRect().height;
+            let heightInMillimeters = heightInPixels * 25.4 / 96;
+ 
+            // Add a small allowance at the bottom.
+            let paperHeight = Math.max(
+                100,
+                Math.ceil(heightInMillimeters + 5)
+            );
+ 
+            receipt.classList.remove("measuring");
+ 
+            document.getElementById("paperSize").textContent =
+                "@page { size: 80mm " + paperHeight +
+                "mm; margin: 0; }";
+        }
+ 
+        function printReceipt() {
+            let result = calculateChange();
+ 
+            if (result === null) {
+                return;
+            }
+ 
+            prepareReceipt(result);
+            setReceiptPaperSize();
+ 
+            window.print();
+        }
+ 
+        function clearOrder() {
+            orders = [];
+            total = 0;
+ 
+            document.getElementById("orderList").innerHTML = "";
+            document.getElementById("total").textContent = "0.00";
+            document.getElementById("quantity").value = 1;
+            document.getElementById("payment").value = "";
+            document.getElementById("change").textContent = "0.00";
+            document.getElementById("receiptItems").innerHTML = "";
+ 
+            document.getElementById("receiptTotal").textContent = "";
+            document.getElementById("receiptPayment").textContent = "";
+            document.getElementById("receiptChange").textContent = "";
+            document.getElementById("receiptDate").textContent = "";
+ 
+            document.getElementById("message").textContent =
+                "Order cleared.";
+        }
+    </script>
+</body>
+</html>

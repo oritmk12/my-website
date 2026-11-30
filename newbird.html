@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sky Bird Challenge - khristhela</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101827;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin: 8px;
+            font-size: 30px;
+        }
+
+        .name {
+            margin-bottom: 10px;
+            color: #8fdcff;
+        }
+
+        #game {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            overflow: hidden;
+            border: 4px solid white;
+            border-radius: 15px;
+            background: linear-gradient(#36cfff, #d9f8ff);
+            box-shadow: 0 10px 30px #0008;
+            touch-action: none;
+            transition: background 1s ease;
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            width: 80px;
+            height: 25px;
+            background: white;
+            border-radius: 30px;
+            opacity: .7;
+            animation: moveCloud 15s linear infinite;
+        }
+
+        .cloud:before {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            left: 15px;
+            top: -15px;
+        }
+
+        .cloud:after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            right: 10px;
+            top: -20px;
+        }
+
+        .cloud1 {
+            top: 80px;
+            left: -100px;
+        }
+
+        .cloud2 {
+            top: 180px;
+            left: -200px;
+            animation-delay: -7s;
+        }
+
+        @keyframes moveCloud {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(600px);
+            }
+        }
+
+        /* Score */
+        #score {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            font-size: 38px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 3px 3px #123;
+        }
+
+        #best {
+            position: absolute;
+            top: 58px;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            font-size: 15px;
+            font-weight: bold;
+            text-shadow: 2px 2px #123;
+        } 
+
+        /* Custom Pink Bird Design based on reference image */
+        #bird {
+            position: absolute;
+            width: 50px;
+            height: 36px;
+            left: 70px;
+            top: 250px;
+            z-index: 10;
+            border-radius: 50% 60% 50% 40%;
+            background: #e600a1;
+            border: 2px solid #990066;
+            box-shadow: 2px 4px 6px #0004;
+        }
+
+        /* Bird Eye */
+        #bird:before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            right: 10px;
+            top: 6px;
+            background: white;
+            border: 2px solid #222;
+            border-radius: 50%;
+        }
+
+        /* Bird Pupil */
+        .bird-pupil {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            right: 14px;
+            top: 11px;
+            background: black;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        /* Bird Beak */
+        #bird:after {
+            content: "";
+            position: absolute;
+            right: -14px;
+            top: 11px;
+            border-left: 16px solid #ff9900;
+            border-top: 5px solid transparent;
+            border-bottom: 7px solid transparent;
+        }
+
+        /* Bird Wing */
+        .wing {
+            position: absolute;
+            width: 22px;
+            height: 14px;
+            left: 12px;
+            top: 18px;
+            background: #a30070;
+            border-radius: 50%;
+            transform: rotate(-15deg);
+        }
+
+        /* Bird Tail */
+        .bird-tail {
+            position: absolute;
+            width: 16px;
+            height: 14px;
+            left: -12px;
+            top: 10px;
+            background: #e600a1;
+            border-left: 3px solid #990066;
+            border-radius: 50% 0 0 50%;
+             transform: rotate(-10deg);
+        }
+
+        /* World Theme Indicator Banner */
+        #worldTheme {
+            position: absolute;
+            bottom: 32px;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffe600;
+            text-shadow: 1px 1px #000;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Shield feature */
+        #shield {
+            display: none;
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            left: 63px;
+            top: 236px;
+            z-index: 9;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            background: #36a9ff55;
+            box-shadow: 0 0 15px #00bfff;
+            pointer-events: none;
+        }
+
+        /* Pipes */
+        .pipe {
+            position: absolute;
+            width: 65px;
+            z-index: 6;
+            background: linear-gradient(
+                90deg,
+                #9c6b3f,
+                #7a4b2a,
+                #5a3418
+            );
+            border: 3px solid #3d2310;
+            box-shadow: inset 6px 0 rgba(255,255,255,0.2);
+        }
+
+        .topPipe {
+            top: 0;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .bottomPipe {
+            bottom: 0;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .pipe:after {
+            content: "";
+            position: absolute;
+            left: -7px;
+            width: 75px;
+            height: 28px;
+            background: linear-gradient(
+                90deg,
+                #c98b5d,
+                #a86d42,
+                #7f4a2a
+            );
+            border: 3px solid #4d2d18;
+        }
+
+        .topPipe:after {
+            bottom: -2px;
+            border-radius: 8px;
+        }
+
+        .bottomPipe:after {
+            top: -2px;
+            border-radius: 8px;
+        }
+
+        /* Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            z-index: 15;
+            background: repeating-linear-gradient(
+                45deg,
+                #63d642 0 15px,
+                #4fbd32 15px 30px
+            );
+            border-top: 4px solid #398d28;
+        }
+
+        /* Difficulty */
+        .difficulty {
+            margin: 10px;
+        }
+
+        select {
+            padding: 7px 12px;
+            border-radius: 7px;
+            border: none;
+            font-weight: bold;
+        }
+
+        /* Message */
+        #message {
+            position: absolute;
+            top: 175px;
+            left: 25px;
+            right: 25px;
+            z-index: 30;
+            padding: 22px;
+            border-radius: 15px;
+            background: #fffffff2;
+            color: #172033;
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        #message h2 {
+            margin-top: 0;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #3478f6;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #245ed0;
+        }
+
+        #pauseButton {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            z-index: 25;
+            padding: 7px 12px;
+            font-size: 13px;
+        }
+
+        .instructions {
+            margin-top: 10px;
+            color: #b9c8df;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            margin: 16px 0 10px;
+            padding: 11px 20px;
+            border: 1px solid rgba(125, 211, 252, 0.65);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.88), rgba(79, 70, 229, 0.88));
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25), inset 0 1px rgba(255, 255, 255, 0.16);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.38), 0 0 18px rgba(56, 189, 248, 0.18);
+        }
+
+        .back-link:focus-visible {
+            outline: 3px solid #7dd3fc;
+            outline-offset: 3px;
+        }
+
+        @media(max-width:450px) {
+            #game {
+                width: 95vw;
+                height: 75vh;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="./portfolio-theme.css">
+    <script src="./site-animations.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sky Bird Challenge</h1>
+    <div class="name">
+        Modified by: <b>KHRISTHELA</b>
+    </div>
+
+    <div class="difficulty">
+        Difficulty:
+        <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+        </select>
+    </div>
+
+    <div id="game">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+
+        <div id="score">0</div>
+        <div id="best">Best: 0</div>
+        <div id="worldTheme">World 1: Sky Breeze</div>
+
+        <button id="pauseButton">PAUSE</button>
+
+        <div id="shield"></div>
+
+        <div id="bird">
+            <div class="bird-tail"></div>
+            <div class="bird-pupil"></div>
+            <div class="wing"></div>
+        </div>
+
+        <div class="ground"></div>
+
+        <div id="message">
+            <h2>Sky Bird Challenge</h2>
+            <p>Avoid pipes, change worlds every 10 scores!</p>
+            <p>Collect the blue shield to survive one pipe collision.</p>
+            <button onclick="startGame()">START GAME</button>
+        </div>
+    </div>
+
+    <div class="instructions">
+        SPACE / CLICK / TAP = Fly
+    </div>
+    <a class="back-link" href="Activities.html">← BACK TO ACTIVITIES</a>
+</div>
+
+<script>
+    const game = document.getElementById("game");
+    const bird = document.getElementById("bird");
+    const shield = document.getElementById("shield");
+    const scoreDisplay = document.getElementById("score");
+    const bestDisplay = document.getElementById("best");
+    const worldThemeDisplay = document.getElementById("worldTheme");
+    const message = document.getElementById("message");
+    const pauseButton = document.getElementById("pauseButton");
+    const difficulty = document.getElementById("difficulty");
+
+    let birdY = 250;
+    let velocity = 0;
+    let score = 0;
+    let gameRunning = false;
+    let paused = false;
+    let pipes = [];
+    let animationID;
+    let pipeTimer;
+    let shieldActive = false;
+    let bgMusicTimer = null;
+
+    // Background Themes changing every 10 scores
+    const worlds = [
+        { name: "World 1: Sky Breeze", bg: "linear-gradient(#36cfff, #d9f8ff)" },
+        { name: "World 2: Sunset Horizon", bg: "linear-gradient(#ff7e5f, #feb47b)" },
+        { name: "World 3: Deep Space", bg: "linear-gradient(#2b5876, #4e4376)" },
+        { name: "World 4: Cyber Neon", bg: "linear-gradient(#f12711, #f5af19)" },
+        { name: "World 5: Mystic Aurora", bg: "linear-gradient(#134e5e, #71b280)" },
+        { name: "World 6: Galaxy Star", bg: "linear-gradient(#0f0c29, #302b63, #24243e)" }
+    ];
+
+    function updateWorldTheme() {
+        const worldIndex = Math.floor(score / 10) % worlds.length;
+        game.style.background = worlds[worldIndex].bg;
+        worldThemeDisplay.innerText = worlds[worldIndex].name;
+    }
+
+    // Web Audio API Sound Generator & Background Music Player
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    function playSound(type) {
+        try {
+            initAudio();
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'jump') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'score') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(587.33, now);
+                osc.frequency.setValueAtTime(880, now + 0.08);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'newworld') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.1);
+                osc.frequency.setValueAtTime(783.99, now + 0.2);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } else if (type === 'shield') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.linearRampToValueAtTime(800, now + 0.2);
+                gainNode.gain.setValueAtTime(0.1, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'gameover') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.linearRampToValueAtTime(80, now + 0.4);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            }
+        } catch (e) {
+            console.log("Audio playback error:", e);
+        }
+    }
+
+    // Background Music Loop (Magandang Background Music)
+    const melodyNotes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
+    let noteIndex = 0;
+
+    function startBackgroundMusic() {
+        stopBackgroundMusic();
+        bgMusicTimer = setInterval(() => {
+            if (!gameRunning || paused) return;
+            try {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                
+                osc.frequency.setValueAtTime(melodyNotes[noteIndex], audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+
+                noteIndex = (noteIndex + 1) % melodyNotes.length;
+            } catch (err) {
+                console.log("BGM error:", err);
+            }
+        }, 350);
+    }
+
+    function stopBackgroundMusic() {
+        if (bgMusicTimer) {
+            clearInterval(bgMusicTimer);
+            bgMusicTimer = null;
+        }
+    }
+
+    const levels = {
+        easy: { gravity: .40, jump: -7, speed: 2.5, gap: 180, interval: 2000 },
+        normal: { gravity: .45, jump: -7, speed: 3, gap: 160, interval: 1800 },
+        hard: { gravity: .50, jump: -7.3, speed: 3.8, gap: 140, interval: 1500 }
+    };
+
+    function getLevel() {
+        return levels[difficulty.value];
+    }
+
+    function getBestScore() {
+        return Number(localStorage.getItem("floppyBest")) || 0;
+    }
+
+    function saveBestScore() {
+        if (score > getBestScore()) {
+            localStorage.setItem("floppyBest", score);
+        }
+        bestDisplay.innerText = "Best: " + getBestScore();
+    }
+
+    function startGame() {
+        pipes.forEach(pipe => {
+            pipe.top.remove();
+            pipe.bottom.remove();
+        });
+        pipes = [];
+
+        const level = getLevel();
+        birdY = game.clientHeight / 2;
+        velocity = 0;
+        score = 0;
+        shieldActive = false;
+        shield.style.display = "none";
+        bird.style.top = birdY + "px";
+        scoreDisplay.innerText = 0;
+        bestDisplay.innerText = "Best: " + getBestScore();
+        updateWorldTheme();
+        message.style.display = "none";
+        gameRunning = true;
+        paused = false;
+        pauseButton.innerText = "PAUSE";
+
+        clearInterval(pipeTimer);
+        createPipe();
+        pipeTimer = setInterval(createPipe, level.interval);
+
+        cancelAnimationFrame(animationID);
+        startBackgroundMusic();
+        gameLoop();
+    }
+
+    function createPipe() {
+        if (!gameRunning || paused) return;
+
+        const level = getLevel();
+        const height = game.clientHeight;
+        const minimum = 70;
+        const maximum = height - 25 - level.gap - minimum;
+
+        const topHeight = Math.floor(Math.random() * (maximum - minimum)) + minimum;
+        const bottomHeight = height - 25 - topHeight - level.gap;
+
+        const topPipe = document.createElement("div");
+        const bottomPipe = document.createElement("div");
+
+        topPipe.className = "pipe topPipe";
+        bottomPipe.className = "pipe bottomPipe";
+
+        topPipe.style.height = topHeight + "px";
+        bottomPipe.style.height = bottomHeight + "px";
+
+        const x = game.clientWidth;
+        topPipe.style.left = x + "px";
+        bottomPipe.style.left = x + "px";
+
+        game.append(topPipe, bottomPipe);
+
+        pipes.push({
+            top: topPipe,
+            bottom: bottomPipe,
+            x: x,
+            passed: false
+        });
+    }
+
+    function gameLoop() {
+        if (!gameRunning || paused) {
+            return;
+        }
+
+        const level = getLevel();
+        velocity += level.gravity;
+        birdY += velocity;
+        bird.style.top = birdY + "px";
+
+        const rotation = Math.max(-25, Math.min(90, velocity * 5));
+        bird.style.transform = "rotate(" + rotation + "deg)";
+
+        for (let i = pipes.length - 1; i >= 0; i--) {
+            const pipe = pipes[i];
+            pipe.x -= level.speed;
+
+            pipe.top.style.left = pipe.x + "px";
+            pipe.bottom.style.left = pipe.x + "px";
+
+            if (!pipe.passed && pipe.x + 65 < 70) {
+                pipe.passed = true;
+                score++;
+                scoreDisplay.innerText = score;
+                
+                if (score > 0 && score % 10 === 0) {
+                    updateWorldTheme();
+                    playSound('newworld');
+                } else {
+                    playSound('score');
+                }
+
+                if (score % 5 === 0) {
+                    activateShield();
+                }
+            }
+
+            if (checkCollision(bird, pipe.top) || checkCollision(bird, pipe.bottom)) {
+                if (shieldActive) {
+                    shieldActive = false;
+                    shield.style.display = "none";
+                    playSound('shield');
+                } else {
+                    gameOver();
+                    return;
+                }
+            }
+
+            if (pipe.x < -70) {
+                pipe.top.remove();
+                pipe.bottom.remove();
+                pipes.splice(i, 1);
+            }
+        }
+
+        if (birdY <= 0 || birdY + bird.offsetHeight >= game.clientHeight - 25) {
+            gameOver();
+            return;
+        }
+
+        animationID = requestAnimationFrame(gameLoop);
+    }
+
+    function checkCollision(a, b) {
+        const r1 = a.getBoundingClientRect();
+        const r2 = b.getBoundingClientRect();
+        const padding = 5;
+
+        return !(
+            r1.bottom - padding < r2.top ||
+            r1.top + padding > r2.bottom ||
+            r1.right - padding < r2.left ||
+            r1.left + padding > r2.right
+        );
+    }
+
+    function fly() {
+        if (!gameRunning || paused) return;
+        const level = getLevel();
+        velocity = level.jump;
+        playSound('jump');
+    }
+
+    function activateShield() {
+        shieldActive = true;
+        shield.style.display = "block";
+        playSound('shield');
+
+        setTimeout(() => {
+            if (shieldActive) {
+                shieldActive = false;
+                shield.style.display = "none";
+            }
+        }, 5000);
+    }
+
+    function togglePause() {
+        if (!gameRunning) return;
+
+        paused = !paused;
+
+        if (paused) {
+            stopBackgroundMusic();
+            pauseButton.innerText = "RESUME";
+            message.innerHTML = `
+                <h2>⏸️ Game Paused</h2>
+                <p>Take a short break!</p>
+                <button onclick="togglePause()">RESUME</button>
+            `;
+            message.style.display = "block";
+        } else {
+            pauseButton.innerText = "PAUSE";
+            message.style.display = "none";
+            startBackgroundMusic();
+            gameLoop();
+        }
+    }
+
+    function gameOver() {
+        gameRunning = false;
+        paused = false;
+        clearInterval(pipeTimer);
+        cancelAnimationFrame(animationID);
+        stopBackgroundMusic();
+        playSound('gameover');
+
+        saveBestScore();
+
+        message.innerHTML = `
+            <h2>💥 GAME OVER</h2>
+            <p>Your Score: <b>${score}</b></p>
+            <p>Best Score: <b>${getBestScore()}</b></p>
+            <button onclick="startGame()">PLAY AGAIN</button>
+        `;
+
+        message.style.display = "block";
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.code === "Space") {
+            event.preventDefault();
+            if (!gameRunning) {
+                startGame();
+            } else {
+                fly();
+            }
+        }
+        if (event.code === "KeyP") {
+            togglePause();
+        }
+    });
+
+    game.addEventListener("mousedown", function(event) {
+        if (event.target.tagName !== "BUTTON") {
+            fly();
+        }
+    });
+
+    game.addEventListener("touchstart", function(event) {
+        if (event.target.tagName !== "BUTTON") {
+            event.preventDefault();
+            fly();
+        }
+    }, { passive: false });
+
+    pauseButton.addEventListener("click", togglePause);
+
+    bestDisplay.innerText = "Best: " + getBestScore();
+</script>
+
+</body>
+</html>

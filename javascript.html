@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html>
+<head>
+ 
+    <title> TechQuest</title>
+ 
+    <style>
+ 
+        body {
+            font-family: Arial;
+            margin: 20px;
+            min-height: 100vh;
+            background-color: #07111f;
+            background-image:
+                radial-gradient(circle at 15% 18%, rgba(14, 165, 233, 0.2), transparent 28%),
+                radial-gradient(circle at 85% 82%, rgba(79, 70, 229, 0.2), transparent 30%),
+                linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+                linear-gradient(135deg, #07111f, #0b1b32 55%, #07111f);
+            background-size: auto, auto, 40px 40px, 40px 40px, auto;
+            background-attachment: fixed;
+        }
+ 
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 0 24px rgba(14, 165, 233, 0.12);
+        }
+ 
+        h1 {
+            text-align: center;
+            color: #4f46e5;
+            margin-bottom: 5px;
+
+        }
+         .subtitle{
+            text-align: center;
+            color: #64748b;
+         }    
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+ 
+        button:hover {
+            background: linear-gradient(135deg, #0891b2, #4f46e5);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+            transform: translateY(-1px);
+        }
+ 
+        .timer {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px;
+            color: #dc2626;
+
+        }
+
+        .student-info h3 {
+            color: #4f46e5;
+            margin-top: 0;
+        }
+
+        .student-info label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .student-info input {
+            width: 95%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+ 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+ 
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+ 
+        th {
+            background: #4f46e5;
+            color: white;
+        }
+ 
+        input {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+ 
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+ 
+        .wrong {
+            color: red;
+            font-weight: bold;
+        }
+ 
+        .answer-row {
+            background: #fafafa;
+        }
+ 
+        #quiz {
+            display: none;
+        }
+ 
+        #result {
+            display: none;
+        }
+ 
+        #printBtn {
+            display: none;
+        }
+  
+        .progress-box {
+            margin: 15px 0;
+            padding: 12px;
+            background: #eef2ff;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #4338ca;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #ddd6fe;
+            border-radius: 10px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #4f46e5;
+            transition: width 0.3s ease;
+        }
+
+        .student-result {
+            background: #eef2ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+      
+ 
+        #printModal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+ 
+        .modal-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            margin: 15% auto;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+ 
+        .modal-box button {
+            margin: 5px;
+        }
+ 
+        @media(max-width:600px) {
+ 
+            body {
+                margin: 5px;
+            }
+ 
+            .container {
+                padding: 10px;
+            }
+ 
+            table {
+                font-size: 14px;
+            }
+ 
+            th, td {
+                padding: 7px;
+            }
+ 
+            input {
+                width: 90%;
+            }
+ 
+        }
+ 
+    </style>
+ 
+    <link rel="stylesheet" href="./portfolio-theme.css">
+    <script src="./site-animations.js" defer></script>
+</head>
+ 
+<body>
+ 
+ 
+<div class="container">
+ 
+    <h1>TechQuest</h1>
+ 
+    <p>
+            javascript Identification Quiz
+        </p>
+ 
+ 
+ <!-- START SECTION -->
+ 
+    <div id="start">
+
+        <div class="student-info">
+
+            <h3>Student Information</h3>
+
+            <label>Student Name:</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter your name">
+
+            <label>Course / Section:</label>
+            <input type="text" id="courseSection"
+                   placeholder="Enter your course and section">
+
+            <label>Date:</label>
+            <input type="date" id="quizDate">
+        </div>  
+ 
+        <p>
+            Answer all 10 questions.
+            You have 3 minutes.
+        </p>
+ 
+        <button onclick="startQuiz()">
+            Start Quiz
+        </button>
+
+        <a href="Activities.html" class="back-btn"> Back to game</a>
+ 
+    </div>
+ 
+ 
+  <!-- QUIZ -->
+ 
+    <div id="quiz">
+ 
+        <div class="timer">
+            Time: <span id="time">3:00</span>
+        </div>
+
+        <div class="progress-box">
+
+            Quiz Progress:
+            <span id="progressText">0 / 10 answered</span>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+
+         </div>
+ 
+        <table>
+ 
+            <tr>
+                <th>No.</th>
+                <th>Question</th>
+                <th>Your Answer</th>
+            </tr>
+ 
+ 
+            <tr>
+                <td>1</td>
+                <td>It is a programming language commonly used to make web pages interactive.</td>
+                <td>
+                    <input type="text" id="q1"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>2</td>
+                <td>It is used to declare a variable whose value can be changed.</td>
+                <td>
+                    <input type="text" id="q2"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>3</td>
+                <td>
+                    It is used to declare a variable that cannot be reassigned.
+                </td>
+                <td>
+                    <input type="text" id="q3"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>4</td>
+                <td>
+                    It is a function used to display information in the browser's developer console.
+                </td>
+                <td>
+                    <input type="text" id="q4"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>5</td>
+                <td>
+                    It is the data type used to represent text or characters.
+                </td>
+                <td>
+                    <input type="text" id="q5"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>6</td>
+                <td>
+                    It is the data type used to represent numbers.
+                </td>
+                <td>
+                    <input type="text" id="q6"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>7</td>
+                <td>
+                    It is a JavaScript statement used to execute code when a condition is true.
+                </td>
+                <td>
+                    <input type="text" id="q7"
+                   oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>8</td>
+                <td>
+                    It is a programming structure used to repeat a block of code.
+                </td>
+                <td>
+                    <input type="text" id="q8"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>9</td>
+                <td>
+                    It is the operator used to assign a value to a variable.
+                </td>
+                <td>
+                    <input type="text" id="q9"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+ 
+            <tr>
+                <td>10</td>
+                <td>
+                    It is the operator used to check whether two values are strictly equal, including their data type.
+                </td>
+                <td>
+                    <input type="text" id="q10"
+                    oninput="updateProgress()">
+                </td>
+            </tr>
+ 
+        </table>
+ 
+ 
+        <button onclick="checkAnswers()">
+            Done
+        </button>
+ 
+    </div>
+ 
+ 
+  <!-- RESULT -->
+ 
+    <div id="result">
+      
+        <div class="student-result">
+
+            <h2 id="studentResult"></h2>
+            <p id="courseResult"></p>
+            <p id="dateResult"></p>
+        </div>
+
+        <h2 id="score"></h2>
+ 
+        <h3>Answer Correction</h3>
+ 
+        <table id="correctionTable">
+ 
+            <tr>
+                <th>No.</th>
+                <th>Your Answer</th>
+                <th>Result</th>
+                <th>Correct Answer</th>
+            </tr>
+ 
+        </table>
+ 
+        <button id="printBtn" onclick="openPrintModal()">
+            Print Result
+        </button>
+ 
+    </div>
+ 
+</div>
+ 
+
+ <!-- PRINT MODAL -->
+
+<div id="printModal">
+ 
+    <div class="modal-box">
+ 
+        <h3>Print Result</h3>
+ 
+        <p>
+            Do you want to print the quiz result?
+        </p>
+ 
+        <button onclick="printResult()">
+            Print
+        </button>
+ 
+        <button onclick="closePrintModal()">
+            Cancel
+        </button>
+ 
+    </div>
+ 
+</div>
+ 
+ 
+<script>
+ 
+let time = 180;
+ 
+let timer;
+ 
+let submitted = false;
+ 
+ 
+ 
+let answers = [
+ 
+    "javascript",
+ 
+    "let",
+ 
+    "const",
+ 
+    "console.log()",
+ 
+    "string",
+ 
+    "number",
+ 
+    "if",
+ 
+    "loop",
+ 
+    "=",
+ 
+    "=="
+ 
+];
+ 
+ 
+ 
+ 
+function startQuiz() {
+
+    let studentName =
+        document.getElementById("studentName").value.trim();
+
+    let courseSection =
+        document.getElementById("courseSection").value.trim();
+
+    let quizDate =
+        document.getElementById("quizDate").value;
+
+
+    if (studentName === "" ||
+        courseSection === "" ||
+        quizDate === "") {
+
+        alert("Please complete your Student Name, Course/Section, and Date.");
+
+        return;
+
+    }
+ 
+    document.getElementById("start").style.display = "none";
+ 
+    document.getElementById("quiz").style.display = "block";
+ 
+ 
+    time = 180;
+ 
+    timer = setInterval(function() {
+ 
+        time--;
+ 
+        let minutes = Math.floor(time / 60);
+ 
+        let seconds = time % 60;
+ 
+ 
+        if (seconds < 10) {
+ 
+            seconds = "0" + seconds;
+ 
+        }
+ 
+ 
+        document.getElementById("time").innerHTML =
+            minutes + ":" + seconds;
+ 
+ 
+        if (time <= 0) {
+ 
+            clearInterval(timer);
+ 
+            checkAnswers();
+ 
+        }
+ 
+    }, 1000);
+ 
+}
+
+/* NEW FEATURE: UPDATE PROGRESS */
+ 
+function updateProgress() {
+
+    let answered = 0;
+
+
+    for (let i = 1; i <= 10; i++) {
+
+        let answer =
+            document.getElementById("q" + i).value.trim();
+
+        if (answer !== "") {
+
+            answered++;
+
+        }
+
+    }
+
+    document.getElementById("progressText").innerHTML =
+        answered + " / 10 answered";
+
+
+    let percentage =
+        (answered / 10) * 100;
+
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+    
+}
+ 
+ 
+function checkAnswers() {
+ 
+    if (submitted) {
+ 
+        return;
+ 
+    }
+ 
+ 
+    submitted = true;
+ 
+    clearInterval(timer);
+ 
+ 
+    let score = 0;
+ 
+    let table = document.getElementById("correctionTable");
+ 
+ 
+    for (let i = 0; i < 10; i++) {
+ 
+        let input =
+            document.getElementById("q" + (i + 1));
+ 
+        let userAnswer =
+            input.value.trim().toLowerCase();
+ 
+        let correctAnswer =
+            answers[i];
+ 
+        let row =
+            table.insertRow();
+ 
+        let no =
+            row.insertCell(0);
+ 
+        let yourAnswer =
+            row.insertCell(1);
+ 
+        let result =
+            row.insertCell(2);
+ 
+        let correct =
+            row.insertCell(3);
+ 
+
+        no.innerHTML = i + 1;
+ 
+        yourAnswer.innerHTML =
+            input.value || "No Answer";
+ 
+ 
+        correct.innerHTML =
+            correctAnswer;
+ 
+ 
+        if (userAnswer === correctAnswer) {
+ 
+            score++;
+ 
+            result.innerHTML =
+                "<span class='correct'>Correct</span>";
+ 
+        }
+ 
+        else {
+ 
+            result.innerHTML =
+                "<span class='wrong'>Wrong</span>";
+ 
+        }
+ 
+        input.disabled = true;
+ 
+    }
+ 
+    /* DISPLAY STUDENT INFORMATION */
+
+     let studentName =
+        document.getElementById("studentName").value;
+
+    let courseSection =
+        document.getElementById("courseSection").value;
+
+    let quizDate =
+        document.getElementById("quizDate").value;
+
+    document.getElementById("studentResult").innerHTML =
+        "Student Name: " + studentName;
+
+    document.getElementById("courseResult").innerHTML =
+        "<strong>Course / Section:</strong> " + courseSection;
+
+    document.getElementById("dateResult").innerHTML =
+        "<strong>Date:</strong> " + quizDate;
+
+    document.getElementById("score").innerHTML =
+        "Your Score: " + score + " / 10";
+
+    document.getElementById("quiz").style.display =
+        "none";
+
+    document.getElementById("result").style.display =
+        "block";
+
+    document.getElementById("printBtn").style.display =
+        "inline-block";
+
+}
+ 
+function openPrintModal() {
+ 
+    document.getElementById("printModal").style.display =
+        "block";
+ 
+}
+ 
+function closePrintModal() {
+ 
+    document.getElementById("printModal").style.display =
+        "none";
+ 
+}
+ 
+function printResult() {
+ 
+    document.getElementById("printModal").style.display =
+        "none";
+ 
+    window.print();
+
+
+ 
+}
+ 
+</script>
+ 
+ 
+</body>
+</html>
